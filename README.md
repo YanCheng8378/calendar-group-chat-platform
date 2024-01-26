@@ -6,6 +6,7 @@ This application was generated using JHipster 7.9.4, you can find documentation 
 
 - Anna Golubovic (axg444@student.bham.ac.uk)
 - Haoyuan Wang (hxw146@student.bham.ac.uk)
+- Taian Peng (txp214@student.bham.ac.uk)
 - (insert the list of team mates)
 
 ## changes for Teamproject
