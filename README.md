@@ -5,10 +5,10 @@ This application was generated using JHipster 7.9.4, you can find documentation 
 ## This repository belongs to team 17 
 
 - Anna Golubovic (axg444@student.bham.ac.uk)
-- Haoyuan Wang (hxw146@student.bham.ac.uk)
 - Zhuolun Li (zxl169@student.bham.ac.uk)
 - Taian Peng (txp214@student.bham.ac.uk)
 - Xin Zhe Lee (xzl209@student.bham.ac.uk)
+- Haoyuan Wang (hxw146@student.bham.ac.uk)
 
 
 ## changes for Teamproject
