@@ -10,6 +10,7 @@ This application was generated using JHipster 7.9.4, you can find documentation 
 - Xin Zhe Lee (xzl209@student.bham.ac.uk)
 - Ifan Rhys (ixr237@student.bham.ac.uk)
 - Abdalla Alhammadi (asa185@student.bham.ac.uk)
+- Haoyuan Wang (hxw146@student.bham.ac.uk)
 
 
 ## changes for Teamproject
