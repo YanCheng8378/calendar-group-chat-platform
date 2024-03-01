@@ -1,0 +1,58 @@
+# Team 17 Data Protection Policy
+
+## Introduction 
+This GDPR policy covers the calendar app developed by the UOB team project module Team 17. This policy is designed to ensure compliance with GDPR (general data protection regulation). It applies to all project members and other individuals with access to the data stored within our program
+
+We pledge to comply with GDPR and will provide full transparency and accountability in data processing activities. 
+
+## Data collection and use
+We only collect and process data you put into the system. This includes:
+ • User information such as username and password
+ • Your email, as part of the user profile.
+ • Event information such as time, location, and the users associated
+
+[EXPLAIN CHAT MESSAGE GDPR]
+
+Security informaiton such as passwords are hashed before storage.
+
+For some functionalities of this program, locations are required to be stored.
+Locations are stored as a name, map zoom, latitude, and longitude. Here are the scenarios where you can give us a location:
+ • User's default location, set by users
+ • Event locations, set by users and suggested by the app
+We will never take your device's location.
+The location data mentioned above is sent to OpenStreetMaps. 
+
+
+This program cannot and will not collect information regarding the special categories of personal data, as defined in GDPR these are 
+ • Personal data concerning racial or ethnic origin
+ • Personal data revealing political opinions
+ • Personal data revealing religious or philosophical beliefs
+ • Personal data revealing trade union membership
+ • genetic and biometric data
+ • data concerning health
+ • data concerning sexual orientation
+This program also will not collect any financial information
+
+## Data storage
+The data we recieve from you will be stored at a destonation within the UK.
+We will only retain your data until Saturday the 1st of June 2024. 
+
+## Contact information
+For any questions, suggestions, or feedback regarding our privacy policy, or potential security issues, please contact a member of the team:
+name (email)				Main feature
+Anna (axg444@student.bham.ac.uk)	Calendar Events 
+Zhuolun (zxl169@student.bham.ac.uk)	Calendar display and weather
+Taian (txp214@student.bham.ac.uk)	Group functionality
+Xin Lee (xzl209@student.bham.ac.uk)	Calendar integration from other programs
+Efa (ixr237@student.bham.ac.uk)		Location and map features
+Abdalla (asa185@student.bham.ac.uk)	Event time suggestions
+Haoyuan (hxw146@student.bham.ac.uk)	Chat feature
+
+## Cookie policy
+The program's website uses cookies, small files that are downloaded onto your computer to be stored locally. We use cookies for a variety of reasons, particularly user login information so you don't have to enter your login details every time you enter the site, as well as local calendar information if you're using the program's basic loginless features. We do not store third party cookies.
+
+## Data breach notification
+In the case of a data breach, we will notify affected users. Given the short life-span of the data in storage, we believe this is the only necessary step.
+
+
+
