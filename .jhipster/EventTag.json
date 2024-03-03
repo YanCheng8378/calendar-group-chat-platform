@@ -1,0 +1,37 @@
+{
+  "applications": "*",
+  "changelogDate": "20240303164445",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "event_tag",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "colour",
+      "fieldType": "String"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "EventTag",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "event",
+      "otherEntityRelationshipName": "eventTag",
+      "relationshipName": "event",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "calendar",
+      "otherEntityRelationshipName": "eventTag",
+      "relationshipName": "calendar",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "no"
+}

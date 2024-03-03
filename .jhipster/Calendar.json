@@ -1,0 +1,34 @@
+{
+  "applications": "*",
+  "changelogDate": "20240303164446",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "calendar",
+  "fields": [
+    {
+      "fieldName": "calendarType",
+      "fieldType": "CalendarType",
+      "fieldValues": "PersonalCalendar,GroupCalendar"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Calendar",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "event",
+      "otherEntityRelationshipName": "calendar",
+      "relationshipName": "event",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "eventTag",
+      "otherEntityRelationshipName": "calendar",
+      "relationshipName": "eventTag",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "service": "no"
+}

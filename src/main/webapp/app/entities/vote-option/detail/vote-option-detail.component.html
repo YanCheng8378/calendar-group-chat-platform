@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="voteOption">
+      <h2 data-cy="voteOptionDetailsHeading"><span>Vote Option</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>ID</span></dt>
+        <dd>
+          <span>{{ voteOption.id }}</span>
+        </dd>
+        <dt><span>Option Id</span></dt>
+        <dd>
+          <span>{{ voteOption.optionId }}</span>
+        </dd>
+        <dt><span>Option Text</span></dt>
+        <dd>
+          <span>{{ voteOption.optionText }}</span>
+        </dd>
+        <dt><span>Poll</span></dt>
+        <dd>
+          <div *ngIf="voteOption.poll">
+            <a [routerLink]="['/poll', voteOption.poll.id, 'view']">{{ voteOption.poll.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/vote-option', voteOption.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

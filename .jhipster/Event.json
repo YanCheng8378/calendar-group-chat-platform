@@ -1,0 +1,53 @@
+{
+  "applications": "*",
+  "changelogDate": "20240303164444",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "event",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "location",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "voting",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "startTime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "endTime",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Event",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "calendar",
+      "otherEntityRelationshipName": "event",
+      "relationshipName": "calendar",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "eventTag",
+      "otherEntityRelationshipName": "event",
+      "relationshipName": "eventTag",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "no"
+}

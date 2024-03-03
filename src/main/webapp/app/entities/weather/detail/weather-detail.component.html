@@ -1,0 +1,61 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="weather">
+      <h2 data-cy="weatherDetailsHeading"><span>Weather</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>ID</span></dt>
+        <dd>
+          <span>{{ weather.id }}</span>
+        </dd>
+        <dt><span>Location</span></dt>
+        <dd>
+          <span>{{ weather.location }}</span>
+        </dd>
+        <dt><span>Start Time</span></dt>
+        <dd>
+          <span>{{ weather.startTime | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span>End Time</span></dt>
+        <dd>
+          <span>{{ weather.endTime | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span>Rainfall</span></dt>
+        <dd>
+          <span>{{ weather.rainfall }}</span>
+        </dd>
+        <dt><span>Precipitation Probability</span></dt>
+        <dd>
+          <span>{{ weather.precipitationProbability }}</span>
+        </dd>
+        <dt><span>Weather Type</span></dt>
+        <dd>
+          <span>{{ weather.weatherType }}</span>
+        </dd>
+        <dt><span>Icon</span></dt>
+        <dd>
+          <div *ngIf="weather.icon">
+            <a (click)="openFile(weather.icon, weather.iconContentType)">
+              <img [src]="'data:' + weather.iconContentType + ';base64,' + weather.icon" style="max-width: 100%" alt="weather image" />
+            </a>
+            {{ weather.iconContentType }}, {{ byteSize(weather.icon) }}
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/weather', weather.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

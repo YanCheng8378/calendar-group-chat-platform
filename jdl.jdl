@@ -1,0 +1,137 @@
+entity AppUser {
+    name String
+    password String
+    location String
+    icon ImageBlob
+    transportType TransportType
+}
+
+enum TransportType {
+    Foot, Car, Cycling, Transit
+}
+
+entity UserGroup {
+    name String     
+    description String     
+    activityType  ActivityType
+}
+
+enum ActivityType {
+    Sports, Learning, Meeting
+}
+
+entity Event {
+    name String
+    description String
+    location String
+    voting String
+    startTime Instant
+    endTime Instant
+}
+
+entity EventTag {
+    name String
+    colour String
+}
+
+entity Calendar{
+    calendarType CalendarType
+}
+
+enum CalendarType {
+    PersonalCalendar, GroupCalendar
+}
+
+entity Weather {
+    location String    
+    startTime Instant
+    endTime Instant
+    rainfall Double
+    precipitationProbability Double 
+    weatherType WeatherType
+    icon ImageBlob
+}
+
+enum WeatherType {
+	LightRain,
+	ModerateRain
+	HeavyRain
+}
+
+entity Message {
+  messageId Long
+  content String required
+  timestamp Instant
+  status MessageStatus
+}
+
+enum MessageStatus {
+  SENT, DELIVERED, READ
+}
+
+entity Poll {
+  pollId Long
+  title String required
+  description String
+  startTime Instant
+  endTime Instant
+}
+
+entity VoteOption {
+  optionId Long,
+  optionText String required
+}
+
+entity Vote {
+  voteId Long
+  votedAt Instant
+}
+
+relationship ManyToOne {
+  Poll{user} to AppUser
+}
+
+relationship ManyToOne {
+  Message{user} to AppUser
+}
+
+relationship OneToMany {
+  Poll{voteOption} to VoteOption{poll}
+  VoteOption{vote} to Vote{voteOption}
+}
+
+relationship ManyToOne {
+  Vote{user} to AppUser
+}
+
+relationship OneToOne {
+    AppUser{calendar} to Calendar
+}
+
+relationship OneToOne {
+    UserGroup{calendar} to Calendar
+}
+
+relationship OneToOne {
+    UserGroup{admin} to AppUser
+}
+
+relationship ManyToMany {
+    UserGroup{user} to AppUser{userGroup}
+}
+
+relationship ManyToMany {
+    AppUser{friend} to AppUser{friendOf}
+}
+
+relationship OneToMany {
+    Calendar{event} to Event{calendar}
+}
+
+relationship OneToMany {
+    Calendar{eventTag} to EventTag{calendar}
+}
+
+relationship OneToMany {
+     EventTag{event} to Event{eventTag}
+}

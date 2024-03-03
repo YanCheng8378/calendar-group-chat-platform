@@ -1,0 +1,107 @@
+<div>
+  <h2 id="page-heading" data-cy="VoteHeading">
+    <span>Votes</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-vote"
+        [routerLink]="['/vote/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Create a new Vote </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="votes?.length === 0">
+    <span>No Votes found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="votes && votes.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span>ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="voteId">
+            <div class="d-flex">
+              <span>Vote Id</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="votedAt">
+            <div class="d-flex">
+              <span>Voted At</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="user.id">
+            <div class="d-flex">
+              <span>User</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="voteOption.id">
+            <div class="d-flex">
+              <span>Vote Option</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let vote of votes; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/vote', vote.id, 'view']">{{ vote.id }}</a>
+          </td>
+          <td>{{ vote.voteId }}</td>
+          <td>{{ vote.votedAt | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="vote.user">
+              <a [routerLink]="['/app-user', vote.user.id, 'view']">{{ vote.user.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="vote.voteOption">
+              <a [routerLink]="['/vote-option', vote.voteOption.id, 'view']">{{ vote.voteOption.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button type="submit" [routerLink]="['/vote', vote.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline">View</span>
+              </button>
+
+              <button type="submit" [routerLink]="['/vote', vote.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(vote)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+{
+  "applications": "*",
+  "changelogDate": "20240303164451",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "vote",
+  "fields": [
+    {
+      "fieldName": "voteId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "votedAt",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Vote",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "appUser",
+      "relationshipName": "user",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "voteOption",
+      "otherEntityRelationshipName": "vote",
+      "relationshipName": "voteOption",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "no"
+}

@@ -1,0 +1,116 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-app-user-heading" data-cy="AppUserCreateUpdateHeading">Create or edit a App User</h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_name">Name</label>
+          <input type="text" class="form-control" name="name" id="field_name" data-cy="name" formControlName="name" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_password">Password</label>
+          <input type="text" class="form-control" name="password" id="field_password" data-cy="password" formControlName="password" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_location">Location</label>
+          <input type="text" class="form-control" name="location" id="field_location" data-cy="location" formControlName="location" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_icon">Icon</label>
+          <div>
+            <img
+              [src]="'data:' + editForm.get('iconContentType')!.value + ';base64,' + editForm.get('icon')!.value"
+              style="max-height: 100px"
+              *ngIf="editForm.get('icon')!.value"
+              alt="appUser image"
+            />
+            <div *ngIf="editForm.get('icon')!.value" class="form-text text-danger clearfix">
+              <span class="pull-start">{{ editForm.get('iconContentType')!.value }}, {{ byteSize(editForm.get('icon')!.value!) }}</span>
+              <button
+                type="button"
+                (click)="clearInputImage('icon', 'iconContentType', 'file_icon')"
+                class="btn btn-secondary btn-xs pull-end"
+              >
+                <fa-icon icon="times"></fa-icon>
+              </button>
+            </div>
+            <input type="file" id="file_icon" data-cy="icon" (change)="setFileData($event, 'icon', true)" accept="image/*" />
+          </div>
+          <input type="hidden" class="form-control" name="icon" id="field_icon" data-cy="icon" formControlName="icon" />
+          <input type="hidden" class="form-control" name="iconContentType" id="field_iconContentType" formControlName="iconContentType" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_transportType">Transport Type</label>
+          <select
+            class="form-control"
+            name="transportType"
+            formControlName="transportType"
+            id="field_transportType"
+            data-cy="transportType"
+          >
+            <option [ngValue]="null"></option>
+            <option *ngFor="let transportType of transportTypeValues" [value]="transportType">transportType</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_calendar">Calendar</label>
+          <select
+            class="form-control"
+            id="field_calendar"
+            data-cy="calendar"
+            name="calendar"
+            formControlName="calendar"
+            [compareWith]="compareCalendar"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="calendarOption" *ngFor="let calendarOption of calendarsSharedCollection">{{ calendarOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label for="field_friends">Friend</label>
+          <select
+            class="form-control"
+            id="field_friends"
+            data-cy="friend"
+            multiple
+            name="friends"
+            formControlName="friends"
+            [compareWith]="compareAppUser"
+          >
+            <option [ngValue]="appUserOption" *ngFor="let appUserOption of appUsersSharedCollection">{{ appUserOption.id }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

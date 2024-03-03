@@ -1,0 +1,46 @@
+{
+  "applications": "*",
+  "changelogDate": "20240303164447",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "weather",
+  "fields": [
+    {
+      "fieldName": "location",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "startTime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "endTime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "rainfall",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "precipitationProbability",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "weatherType",
+      "fieldType": "WeatherType",
+      "fieldValues": "LightRain,ModerateRain,HeavyRain"
+    },
+    {
+      "fieldName": "icon",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "image"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Weather",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [],
+  "service": "no"
+}

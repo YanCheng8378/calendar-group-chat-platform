@@ -1,0 +1,35 @@
+/* group.component.scss */
+.textFont0 {
+  font-size: 35px;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.fixed-top {
+  position: fixed;
+  top: 70px;
+  width: 100%;
+  z-index: 1000;
+  background-color: white;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px; // 根据需要调整
+
+  .textFont0,
+  .bold,
+  .btn.icon-button {
+    flex: 1; // 使所有子元素都能够有相同的扩展能力
+    text-align: center; // 确保文本和按钮内的文本居中
+  }
+
+  .icon-button + .icon-button {
+    // 为相邻的按钮添加左边距，保持视觉上的间隔
+    margin-left: 10px;
+  }
+}

@@ -1,0 +1,59 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="userGroup">
+      <h2 data-cy="userGroupDetailsHeading"><span>User Group</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>ID</span></dt>
+        <dd>
+          <span>{{ userGroup.id }}</span>
+        </dd>
+        <dt><span>Name</span></dt>
+        <dd>
+          <span>{{ userGroup.name }}</span>
+        </dd>
+        <dt><span>Description</span></dt>
+        <dd>
+          <span>{{ userGroup.description }}</span>
+        </dd>
+        <dt><span>Activity Type</span></dt>
+        <dd>
+          <span>{{ userGroup.activityType }}</span>
+        </dd>
+        <dt><span>Calendar</span></dt>
+        <dd>
+          <div *ngIf="userGroup.calendar">
+            <a [routerLink]="['/calendar', userGroup.calendar.id, 'view']">{{ userGroup.calendar.id }}</a>
+          </div>
+        </dd>
+        <dt><span>Admin</span></dt>
+        <dd>
+          <div *ngIf="userGroup.admin">
+            <a [routerLink]="['/app-user', userGroup.admin.id, 'view']">{{ userGroup.admin.id }}</a>
+          </div>
+        </dd>
+        <dt><span>User</span></dt>
+        <dd>
+          <span *ngFor="let user of userGroup.users; let last = last">
+            <a [routerLink]="['/app-user', user.id, 'view']">{{ user.id }}</a
+            >{{ last ? '' : ', ' }}
+          </span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/user-group', userGroup.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

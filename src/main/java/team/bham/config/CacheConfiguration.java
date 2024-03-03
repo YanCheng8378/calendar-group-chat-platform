@@ -48,6 +48,25 @@ public class CacheConfiguration {
             createCache(cm, team.bham.domain.User.class.getName());
             createCache(cm, team.bham.domain.Authority.class.getName());
             createCache(cm, team.bham.domain.User.class.getName() + ".authorities");
+            createCache(cm, team.bham.domain.AppUser.class.getName());
+            createCache(cm, team.bham.domain.AppUser.class.getName() + ".friends");
+            createCache(cm, team.bham.domain.AppUser.class.getName() + ".userGroups");
+            createCache(cm, team.bham.domain.AppUser.class.getName() + ".friendOfs");
+            createCache(cm, team.bham.domain.UserGroup.class.getName());
+            createCache(cm, team.bham.domain.UserGroup.class.getName() + ".users");
+            createCache(cm, team.bham.domain.Event.class.getName());
+            createCache(cm, team.bham.domain.EventTag.class.getName());
+            createCache(cm, team.bham.domain.EventTag.class.getName() + ".events");
+            createCache(cm, team.bham.domain.Calendar.class.getName());
+            createCache(cm, team.bham.domain.Calendar.class.getName() + ".events");
+            createCache(cm, team.bham.domain.Calendar.class.getName() + ".eventTags");
+            createCache(cm, team.bham.domain.Weather.class.getName());
+            createCache(cm, team.bham.domain.Message.class.getName());
+            createCache(cm, team.bham.domain.Poll.class.getName());
+            createCache(cm, team.bham.domain.Poll.class.getName() + ".voteOptions");
+            createCache(cm, team.bham.domain.VoteOption.class.getName());
+            createCache(cm, team.bham.domain.VoteOption.class.getName() + ".votes");
+            createCache(cm, team.bham.domain.Vote.class.getName());
             // jhipster-needle-ehcache-add-entry
         };
     }

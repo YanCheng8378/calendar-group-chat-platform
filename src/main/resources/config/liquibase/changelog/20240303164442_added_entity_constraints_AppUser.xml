@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity AppUser.
+    -->
+    <changeSet id="20240303164442-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="calendar_id"
+                                 baseTableName="app_user"
+                                 constraintName="fk_app_user__calendar_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="calendar"/>
+
+        <addForeignKeyConstraint baseColumnNames="app_user_id"
+                                 baseTableName="rel_app_user__friend"
+                                 constraintName="fk_rel_app_user__friend__app_user_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="app_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="friend_id"
+                                 baseTableName="rel_app_user__friend"
+                                 constraintName="fk_rel_app_user__friend__friend_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="app_user"/>
+    </changeSet>
+</databaseChangeLog>

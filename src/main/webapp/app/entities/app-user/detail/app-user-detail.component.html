@@ -1,0 +1,66 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="appUser">
+      <h2 data-cy="appUserDetailsHeading"><span>App User</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>ID</span></dt>
+        <dd>
+          <span>{{ appUser.id }}</span>
+        </dd>
+        <dt><span>Name</span></dt>
+        <dd>
+          <span>{{ appUser.name }}</span>
+        </dd>
+        <dt><span>Password</span></dt>
+        <dd>
+          <span>{{ appUser.password }}</span>
+        </dd>
+        <dt><span>Location</span></dt>
+        <dd>
+          <span>{{ appUser.location }}</span>
+        </dd>
+        <dt><span>Icon</span></dt>
+        <dd>
+          <div *ngIf="appUser.icon">
+            <a (click)="openFile(appUser.icon, appUser.iconContentType)">
+              <img [src]="'data:' + appUser.iconContentType + ';base64,' + appUser.icon" style="max-width: 100%" alt="appUser image" />
+            </a>
+            {{ appUser.iconContentType }}, {{ byteSize(appUser.icon) }}
+          </div>
+        </dd>
+        <dt><span>Transport Type</span></dt>
+        <dd>
+          <span>{{ appUser.transportType }}</span>
+        </dd>
+        <dt><span>Calendar</span></dt>
+        <dd>
+          <div *ngIf="appUser.calendar">
+            <a [routerLink]="['/calendar', appUser.calendar.id, 'view']">{{ appUser.calendar.id }}</a>
+          </div>
+        </dd>
+        <dt><span>Friend</span></dt>
+        <dd>
+          <span *ngFor="let friend of appUser.friends; let last = last">
+            <a [routerLink]="['/app-user', friend.id, 'view']">{{ friend.id }}</a
+            >{{ last ? '' : ', ' }}
+          </span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/app-user', appUser.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

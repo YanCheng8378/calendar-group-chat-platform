@@ -1,0 +1,136 @@
+<div>
+  <h2 id="page-heading" data-cy="UserGroupHeading">
+    <span>User Groups</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-user-group"
+        [routerLink]="['/user-group/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Create a new User Group </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="userGroups?.length === 0">
+    <span>No User Groups found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="userGroups && userGroups.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span>ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="name">
+            <div class="d-flex">
+              <span>Name</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="description">
+            <div class="d-flex">
+              <span>Description</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="activityType">
+            <div class="d-flex">
+              <span>Activity Type</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="calendar.id">
+            <div class="d-flex">
+              <span>Calendar</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="admin.id">
+            <div class="d-flex">
+              <span>Admin</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="user.id">
+            <div class="d-flex">
+              <span>User</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let userGroup of userGroups; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/user-group', userGroup.id, 'view']">{{ userGroup.id }}</a>
+          </td>
+          <td>{{ userGroup.name }}</td>
+          <td>{{ userGroup.description }}</td>
+          <td>{{ userGroup.activityType }}</td>
+          <td>
+            <div *ngIf="userGroup.calendar">
+              <a [routerLink]="['/calendar', userGroup.calendar.id, 'view']">{{ userGroup.calendar.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="userGroup.admin">
+              <a [routerLink]="['/app-user', userGroup.admin.id, 'view']">{{ userGroup.admin.id }}</a>
+            </div>
+          </td>
+          <td>
+            <span *ngFor="let user of userGroup.users; let last = last">
+              <a class="form-control-static" [routerLink]="['/app-user', user.id, 'view']">{{ user.id }}</a
+              >{{ last ? '' : ', ' }}
+            </span>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/user-group', userGroup.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/user-group', userGroup.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(userGroup)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

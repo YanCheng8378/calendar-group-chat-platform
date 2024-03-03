@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="vote">
+      <h2 data-cy="voteDetailsHeading"><span>Vote</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>ID</span></dt>
+        <dd>
+          <span>{{ vote.id }}</span>
+        </dd>
+        <dt><span>Vote Id</span></dt>
+        <dd>
+          <span>{{ vote.voteId }}</span>
+        </dd>
+        <dt><span>Voted At</span></dt>
+        <dd>
+          <span>{{ vote.votedAt | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span>User</span></dt>
+        <dd>
+          <div *ngIf="vote.user">
+            <a [routerLink]="['/app-user', vote.user.id, 'view']">{{ vote.user.id }}</a>
+          </div>
+        </dd>
+        <dt><span>Vote Option</span></dt>
+        <dd>
+          <div *ngIf="vote.voteOption">
+            <a [routerLink]="['/vote-option', vote.voteOption.id, 'view']">{{ vote.voteOption.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/vote', vote.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+      </button>
+    </div>
+  </div>
+</div>
