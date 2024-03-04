@@ -1,18 +1,17 @@
 entity AppUser {
     name String
     password String
-    location String
     icon ImageBlob
     transportType TransportType
 }
 
 enum TransportType {
-    Foot, Car, Cycling, Transit
+    FOOT, CAR, CYCLING, TRANSIT
 }
 
 entity UserGroup {
-    name String     
-    description String     
+    name String
+    description String
     activityType  ActivityType
 }
 
@@ -23,7 +22,6 @@ enum ActivityType {
 entity Event {
     name String
     description String
-    location String
     voting String
     startTime Instant
     endTime Instant
@@ -43,65 +41,72 @@ enum CalendarType {
 }
 
 entity Weather {
-    location String    
+    location String
     startTime Instant
     endTime Instant
     rainfall Double
-    precipitationProbability Double 
+    precipitationProbability Double
     weatherType WeatherType
     icon ImageBlob
 }
 
 enum WeatherType {
-	LightRain,
-	ModerateRain
-	HeavyRain
+    LightRain,
+    ModerateRain
+    HeavyRain
 }
 
 entity Message {
-  messageId Long
-  content String required
-  timestamp Instant
-  status MessageStatus
+    messageId Long
+    content String required
+    timestamp Instant
+    status MessageStatus
 }
 
 enum MessageStatus {
-  SENT, DELIVERED, READ
+    SENT, DELIVERED, READ
 }
 
 entity Poll {
-  pollId Long
-  title String required
-  description String
-  startTime Instant
-  endTime Instant
+    pollId Long
+    title String required
+    description String
+    startTime Instant
+    endTime Instant
 }
 
 entity VoteOption {
-  optionId Long,
-  optionText String required
+    optionId Long,
+    optionText String required
 }
 
 entity Vote {
-  voteId Long
-  votedAt Instant
+    voteId Long
+    votedAt Instant
+}
+
+entity Location {
+    name String
+    map Integer
+    lat Double
+    lon Double
 }
 
 relationship ManyToOne {
-  Poll{user} to AppUser
+    Poll{user} to AppUser
 }
 
 relationship ManyToOne {
-  Message{user} to AppUser
+    Message{user} to AppUser
 }
 
 relationship OneToMany {
-  Poll{voteOption} to VoteOption{poll}
-  VoteOption{vote} to Vote{voteOption}
+    Poll{voteOption} to VoteOption{poll}
+    VoteOption{vote} to Vote{voteOption}
 }
 
 relationship ManyToOne {
-  Vote{user} to AppUser
+    Vote{user} to AppUser
 }
 
 relationship OneToOne {
@@ -133,5 +138,13 @@ relationship OneToMany {
 }
 
 relationship OneToMany {
-     EventTag{event} to Event{eventTag}
+    EventTag{event} to Event{eventTag}
+}
+
+relationship ManyToOne {
+    AppUser{location} to Location
+}
+
+relationship ManyToOne {
+    Event{location} to Location
 }
