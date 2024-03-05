@@ -13,6 +13,22 @@ We only collect and process data you put into the system. This includes:
 
 [EXPLAIN CHAT MESSAGE GDPR]
 
+In compliance with GDPR, our application takes the following measures with regards to chat messages:
+
+Data Minimization: We ensure that only the necessary data for each chat message is collected, such as the message content, timestamp, and identifiers for the sender and chat room. No additional personal information is processed.
+
+Purpose Limitation: Chat messages are solely used for the purpose of facilitating communication between users within the application. Messages are not used for any other purposes, such as advertising or profiling.
+
+Data Retention: Chat messages are retained only for as long as necessary to provide the messaging service. Messages are automatically deleted from our systems after a period of 30 days, unless required for legal reasons.
+
+Data Security: We employ industry-standard encryption to protect chat messages while in transit and at rest. Access to message data is strictly controlled and monitored.
+
+User Rights: Users have the right to access their own chat messages, request corrections, or deletion according to GDPR 'Right to be Forgotten' regulations. Users can exercise these rights through their account settings or by contacting our data protection officer.
+
+Data Transfers: All chat messages are stored and processed within the EU. If any data transfer outside the EU is required, it will be performed in compliance with GDPR transfer mechanisms, ensuring an adequate level of data protection.
+
+Please note that while we strive to protect the privacy and integrity of chat messages, users are advised to avoid sharing sensitive personal information within chat sessions.
+
 Security informaiton such as passwords are hashed before storage.
 
 For some functionalities of this program, locations are required to be stored.
