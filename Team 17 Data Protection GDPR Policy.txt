@@ -11,8 +11,6 @@ We only collect and process data you put into the system. This includes:
  • Your email, as part of the user profile.
  • Event information such as time, location, and the users associated
 
-[EXPLAIN CHAT MESSAGE GDPR]
-
 In compliance with GDPR, our application takes the following measures with regards to chat messages:
 
 Data Minimization: We ensure that only the necessary data for each chat message is collected, such as the message content, timestamp, and identifiers for the sender and chat room. No additional personal information is processed.
