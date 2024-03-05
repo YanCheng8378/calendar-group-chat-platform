@@ -33,7 +33,7 @@ public class EventTag implements Serializable {
 
     @OneToMany(mappedBy = "eventTag")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "calendar", "eventTag" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "location", "calendar", "eventTag" }, allowSetters = true)
     private Set<Event> events = new HashSet<>();
 
     @ManyToOne

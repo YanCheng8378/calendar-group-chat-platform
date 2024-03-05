@@ -7,6 +7,8 @@ import { finalize, map } from 'rxjs/operators';
 import { EventFormService, EventFormGroup } from './event-form.service';
 import { IEvent } from '../event.model';
 import { EventService } from '../service/event.service';
+import { ILocation } from 'app/entities/location/location.model';
+import { LocationService } from 'app/entities/location/service/location.service';
 import { ICalendar } from 'app/entities/calendar/calendar.model';
 import { CalendarService } from 'app/entities/calendar/service/calendar.service';
 import { IEventTag } from 'app/entities/event-tag/event-tag.model';
@@ -20,6 +22,7 @@ export class EventUpdateComponent implements OnInit {
   isSaving = false;
   event: IEvent | null = null;
 
+  locationsSharedCollection: ILocation[] = [];
   calendarsSharedCollection: ICalendar[] = [];
   eventTagsSharedCollection: IEventTag[] = [];
 
@@ -28,10 +31,13 @@ export class EventUpdateComponent implements OnInit {
   constructor(
     protected eventService: EventService,
     protected eventFormService: EventFormService,
+    protected locationService: LocationService,
     protected calendarService: CalendarService,
     protected eventTagService: EventTagService,
     protected activatedRoute: ActivatedRoute
   ) {}
+
+  compareLocation = (o1: ILocation | null, o2: ILocation | null): boolean => this.locationService.compareLocation(o1, o2);
 
   compareCalendar = (o1: ICalendar | null, o2: ICalendar | null): boolean => this.calendarService.compareCalendar(o1, o2);
 
@@ -85,6 +91,10 @@ export class EventUpdateComponent implements OnInit {
     this.event = event;
     this.eventFormService.resetForm(this.editForm, event);
 
+    this.locationsSharedCollection = this.locationService.addLocationToCollectionIfMissing<ILocation>(
+      this.locationsSharedCollection,
+      event.location
+    );
     this.calendarsSharedCollection = this.calendarService.addCalendarToCollectionIfMissing<ICalendar>(
       this.calendarsSharedCollection,
       event.calendar
@@ -96,6 +106,14 @@ export class EventUpdateComponent implements OnInit {
   }
 
   protected loadRelationshipsOptions(): void {
+    this.locationService
+      .query()
+      .pipe(map((res: HttpResponse<ILocation[]>) => res.body ?? []))
+      .pipe(
+        map((locations: ILocation[]) => this.locationService.addLocationToCollectionIfMissing<ILocation>(locations, this.event?.location))
+      )
+      .subscribe((locations: ILocation[]) => (this.locationsSharedCollection = locations));
+
     this.calendarService
       .query()
       .pipe(map((res: HttpResponse<ICalendar[]>) => res.body ?? []))

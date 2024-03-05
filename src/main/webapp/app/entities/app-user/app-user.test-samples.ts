@@ -7,20 +7,18 @@ export const sampleWithRequiredData: IAppUser = {
 };
 
 export const sampleWithPartialData: IAppUser = {
-  id: 49304,
-  name: 'Account Supervisor',
-  password: 'Health Gloves Granite',
-  transportType: TransportType['Transit'],
+  id: 69266,
+  name: 'Borders mobile',
+  password: 'Lek hack Liaison',
 };
 
 export const sampleWithFullData: IAppUser = {
-  id: 93412,
-  name: 'Books Square',
-  password: 'Practical',
-  location: 'application Checking solid',
+  id: 62158,
+  name: 'Division Books redundant',
+  password: 'Mountains',
   icon: '../fake-data/blob/hipster.png',
   iconContentType: 'unknown',
-  transportType: TransportType['Cycling'],
+  transportType: TransportType['FOOT'],
 };
 
 export const sampleWithNewData: NewAppUser = {

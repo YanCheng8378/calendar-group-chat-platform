@@ -7,19 +7,18 @@ export const sampleWithRequiredData: IEvent = {
 };
 
 export const sampleWithPartialData: IEvent = {
-  id: 50740,
-  location: 'Games',
-  startTime: dayjs('2024-03-03T16:32'),
+  id: 49201,
+  voting: 'Steel red',
+  endTime: dayjs('2024-03-02T23:21'),
 };
 
 export const sampleWithFullData: IEvent = {
-  id: 28577,
-  name: 'Maryland withdrawal indigo',
-  description: 'Account',
-  location: 'Personal deposit sky',
-  voting: 'paradigm transmit generation',
-  startTime: dayjs('2024-03-03T12:17'),
-  endTime: dayjs('2024-03-02T20:31'),
+  id: 58638,
+  name: 'Metal teal',
+  description: 'Rubber SAS Officer',
+  voting: 'coherent',
+  startTime: dayjs('2024-03-03T15:53'),
+  endTime: dayjs('2024-03-02T21:36'),
 };
 
 export const sampleWithNewData: NewEvent = {

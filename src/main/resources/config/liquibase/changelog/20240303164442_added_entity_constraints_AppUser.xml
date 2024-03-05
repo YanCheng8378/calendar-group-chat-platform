@@ -14,6 +14,12 @@
                                  referencedColumnNames="id"
                                  referencedTableName="calendar"/>
 
+        <addForeignKeyConstraint baseColumnNames="location_id"
+                                 baseTableName="app_user"
+                                 constraintName="fk_app_user__location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="location"/>
+
         <addForeignKeyConstraint baseColumnNames="app_user_id"
                                  baseTableName="rel_app_user__friend"
                                  constraintName="fk_rel_app_user__friend__app_user_id"

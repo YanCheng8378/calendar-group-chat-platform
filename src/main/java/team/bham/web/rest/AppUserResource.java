@@ -127,9 +127,6 @@ public class AppUserResource {
                 if (appUser.getPassword() != null) {
                     existingAppUser.setPassword(appUser.getPassword());
                 }
-                if (appUser.getLocation() != null) {
-                    existingAppUser.setLocation(appUser.getLocation());
-                }
                 if (appUser.getIcon() != null) {
                     existingAppUser.setIcon(appUser.getIcon());
                 }

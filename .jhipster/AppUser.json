@@ -14,10 +14,6 @@
       "fieldType": "String"
     },
     {
-      "fieldName": "location",
-      "fieldType": "String"
-    },
-    {
       "fieldName": "icon",
       "fieldType": "byte[]",
       "fieldTypeBlobContent": "image"
@@ -25,7 +21,7 @@
     {
       "fieldName": "transportType",
       "fieldType": "TransportType",
-      "fieldValues": "Foot,Car,Cycling,Transit"
+      "fieldValues": "FOOT,CAR,CYCLING,TRANSIT"
     }
   ],
   "fluentMethods": true,
@@ -39,6 +35,11 @@
       "ownerSide": true,
       "relationshipName": "calendar",
       "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "location",
+      "relationshipName": "location",
+      "relationshipType": "many-to-one"
     },
     {
       "otherEntityName": "appUser",

@@ -54,6 +54,11 @@ import { RouterModule } from '@angular/router';
         data: { pageTitle: 'Votes' },
         loadChildren: () => import('./vote/vote.module').then(m => m.VoteModule),
       },
+      {
+        path: 'location',
+        data: { pageTitle: 'Locations' },
+        loadChildren: () => import('./location/location.module').then(m => m.LocationModule),
+      },
       /* jhipster-needle-add-entity-route - JHipster will add entity modules routes here */
     ]),
   ],

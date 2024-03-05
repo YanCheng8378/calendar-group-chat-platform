@@ -9,6 +9,8 @@ import { of, Subject, from } from 'rxjs';
 import { EventFormService } from './event-form.service';
 import { EventService } from '../service/event.service';
 import { IEvent } from '../event.model';
+import { ILocation } from 'app/entities/location/location.model';
+import { LocationService } from 'app/entities/location/service/location.service';
 import { ICalendar } from 'app/entities/calendar/calendar.model';
 import { CalendarService } from 'app/entities/calendar/service/calendar.service';
 import { IEventTag } from 'app/entities/event-tag/event-tag.model';
@@ -22,6 +24,7 @@ describe('Event Management Update Component', () => {
   let activatedRoute: ActivatedRoute;
   let eventFormService: EventFormService;
   let eventService: EventService;
+  let locationService: LocationService;
   let calendarService: CalendarService;
   let eventTagService: EventTagService;
 
@@ -46,6 +49,7 @@ describe('Event Management Update Component', () => {
     activatedRoute = TestBed.inject(ActivatedRoute);
     eventFormService = TestBed.inject(EventFormService);
     eventService = TestBed.inject(EventService);
+    locationService = TestBed.inject(LocationService);
     calendarService = TestBed.inject(CalendarService);
     eventTagService = TestBed.inject(EventTagService);
 
@@ -53,6 +57,28 @@ describe('Event Management Update Component', () => {
   });
 
   describe('ngOnInit', () => {
+    it('Should call Location query and add missing value', () => {
+      const event: IEvent = { id: 456 };
+      const location: ILocation = { id: 42887 };
+      event.location = location;
+
+      const locationCollection: ILocation[] = [{ id: 91552 }];
+      jest.spyOn(locationService, 'query').mockReturnValue(of(new HttpResponse({ body: locationCollection })));
+      const additionalLocations = [location];
+      const expectedCollection: ILocation[] = [...additionalLocations, ...locationCollection];
+      jest.spyOn(locationService, 'addLocationToCollectionIfMissing').mockReturnValue(expectedCollection);
+
+      activatedRoute.data = of({ event });
+      comp.ngOnInit();
+
+      expect(locationService.query).toHaveBeenCalled();
+      expect(locationService.addLocationToCollectionIfMissing).toHaveBeenCalledWith(
+        locationCollection,
+        ...additionalLocations.map(expect.objectContaining)
+      );
+      expect(comp.locationsSharedCollection).toEqual(expectedCollection);
+    });
+
     it('Should call Calendar query and add missing value', () => {
       const event: IEvent = { id: 456 };
       const calendar: ICalendar = { id: 15210 };
@@ -99,6 +125,8 @@ describe('Event Management Update Component', () => {
 
     it('Should update editForm', () => {
       const event: IEvent = { id: 456 };
+      const location: ILocation = { id: 66855 };
+      event.location = location;
       const calendar: ICalendar = { id: 49988 };
       event.calendar = calendar;
       const eventTag: IEventTag = { id: 90843 };
@@ -107,6 +135,7 @@ describe('Event Management Update Component', () => {
       activatedRoute.data = of({ event });
       comp.ngOnInit();
 
+      expect(comp.locationsSharedCollection).toContain(location);
       expect(comp.calendarsSharedCollection).toContain(calendar);
       expect(comp.eventTagsSharedCollection).toContain(eventTag);
       expect(comp.event).toEqual(event);
@@ -182,6 +211,16 @@ describe('Event Management Update Component', () => {
   });
 
   describe('Compare relationships', () => {
+    describe('compareLocation', () => {
+      it('Should forward to locationService', () => {
+        const entity = { id: 123 };
+        const entity2 = { id: 456 };
+        jest.spyOn(locationService, 'compareLocation');
+        comp.compareLocation(entity, entity2);
+        expect(locationService.compareLocation).toHaveBeenCalledWith(entity, entity2);
+      });
+    });
+
     describe('compareCalendar', () => {
       it('Should forward to calendarService', () => {
         const entity = { id: 123 };

@@ -46,16 +46,13 @@ class AppUserResourceIT {
     private static final String DEFAULT_PASSWORD = "AAAAAAAAAA";
     private static final String UPDATED_PASSWORD = "BBBBBBBBBB";
 
-    private static final String DEFAULT_LOCATION = "AAAAAAAAAA";
-    private static final String UPDATED_LOCATION = "BBBBBBBBBB";
-
     private static final byte[] DEFAULT_ICON = TestUtil.createByteArray(1, "0");
     private static final byte[] UPDATED_ICON = TestUtil.createByteArray(1, "1");
     private static final String DEFAULT_ICON_CONTENT_TYPE = "image/jpg";
     private static final String UPDATED_ICON_CONTENT_TYPE = "image/png";
 
-    private static final TransportType DEFAULT_TRANSPORT_TYPE = TransportType.Foot;
-    private static final TransportType UPDATED_TRANSPORT_TYPE = TransportType.Car;
+    private static final TransportType DEFAULT_TRANSPORT_TYPE = TransportType.FOOT;
+    private static final TransportType UPDATED_TRANSPORT_TYPE = TransportType.CAR;
 
     private static final String ENTITY_API_URL = "/api/app-users";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -87,7 +84,6 @@ class AppUserResourceIT {
         AppUser appUser = new AppUser()
             .name(DEFAULT_NAME)
             .password(DEFAULT_PASSWORD)
-            .location(DEFAULT_LOCATION)
             .icon(DEFAULT_ICON)
             .iconContentType(DEFAULT_ICON_CONTENT_TYPE)
             .transportType(DEFAULT_TRANSPORT_TYPE);
@@ -104,7 +100,6 @@ class AppUserResourceIT {
         AppUser appUser = new AppUser()
             .name(UPDATED_NAME)
             .password(UPDATED_PASSWORD)
-            .location(UPDATED_LOCATION)
             .icon(UPDATED_ICON)
             .iconContentType(UPDATED_ICON_CONTENT_TYPE)
             .transportType(UPDATED_TRANSPORT_TYPE);
@@ -131,7 +126,6 @@ class AppUserResourceIT {
         AppUser testAppUser = appUserList.get(appUserList.size() - 1);
         assertThat(testAppUser.getName()).isEqualTo(DEFAULT_NAME);
         assertThat(testAppUser.getPassword()).isEqualTo(DEFAULT_PASSWORD);
-        assertThat(testAppUser.getLocation()).isEqualTo(DEFAULT_LOCATION);
         assertThat(testAppUser.getIcon()).isEqualTo(DEFAULT_ICON);
         assertThat(testAppUser.getIconContentType()).isEqualTo(DEFAULT_ICON_CONTENT_TYPE);
         assertThat(testAppUser.getTransportType()).isEqualTo(DEFAULT_TRANSPORT_TYPE);
@@ -169,7 +163,6 @@ class AppUserResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(appUser.getId().intValue())))
             .andExpect(jsonPath("$.[*].name").value(hasItem(DEFAULT_NAME)))
             .andExpect(jsonPath("$.[*].password").value(hasItem(DEFAULT_PASSWORD)))
-            .andExpect(jsonPath("$.[*].location").value(hasItem(DEFAULT_LOCATION)))
             .andExpect(jsonPath("$.[*].iconContentType").value(hasItem(DEFAULT_ICON_CONTENT_TYPE)))
             .andExpect(jsonPath("$.[*].icon").value(hasItem(Base64Utils.encodeToString(DEFAULT_ICON))))
             .andExpect(jsonPath("$.[*].transportType").value(hasItem(DEFAULT_TRANSPORT_TYPE.toString())));
@@ -206,7 +199,6 @@ class AppUserResourceIT {
             .andExpect(jsonPath("$.id").value(appUser.getId().intValue()))
             .andExpect(jsonPath("$.name").value(DEFAULT_NAME))
             .andExpect(jsonPath("$.password").value(DEFAULT_PASSWORD))
-            .andExpect(jsonPath("$.location").value(DEFAULT_LOCATION))
             .andExpect(jsonPath("$.iconContentType").value(DEFAULT_ICON_CONTENT_TYPE))
             .andExpect(jsonPath("$.icon").value(Base64Utils.encodeToString(DEFAULT_ICON)))
             .andExpect(jsonPath("$.transportType").value(DEFAULT_TRANSPORT_TYPE.toString()));
@@ -234,7 +226,6 @@ class AppUserResourceIT {
         updatedAppUser
             .name(UPDATED_NAME)
             .password(UPDATED_PASSWORD)
-            .location(UPDATED_LOCATION)
             .icon(UPDATED_ICON)
             .iconContentType(UPDATED_ICON_CONTENT_TYPE)
             .transportType(UPDATED_TRANSPORT_TYPE);
@@ -253,7 +244,6 @@ class AppUserResourceIT {
         AppUser testAppUser = appUserList.get(appUserList.size() - 1);
         assertThat(testAppUser.getName()).isEqualTo(UPDATED_NAME);
         assertThat(testAppUser.getPassword()).isEqualTo(UPDATED_PASSWORD);
-        assertThat(testAppUser.getLocation()).isEqualTo(UPDATED_LOCATION);
         assertThat(testAppUser.getIcon()).isEqualTo(UPDATED_ICON);
         assertThat(testAppUser.getIconContentType()).isEqualTo(UPDATED_ICON_CONTENT_TYPE);
         assertThat(testAppUser.getTransportType()).isEqualTo(UPDATED_TRANSPORT_TYPE);
@@ -327,7 +317,7 @@ class AppUserResourceIT {
         AppUser partialUpdatedAppUser = new AppUser();
         partialUpdatedAppUser.setId(appUser.getId());
 
-        partialUpdatedAppUser.name(UPDATED_NAME).password(UPDATED_PASSWORD).transportType(UPDATED_TRANSPORT_TYPE);
+        partialUpdatedAppUser.name(UPDATED_NAME).password(UPDATED_PASSWORD);
 
         restAppUserMockMvc
             .perform(
@@ -343,10 +333,9 @@ class AppUserResourceIT {
         AppUser testAppUser = appUserList.get(appUserList.size() - 1);
         assertThat(testAppUser.getName()).isEqualTo(UPDATED_NAME);
         assertThat(testAppUser.getPassword()).isEqualTo(UPDATED_PASSWORD);
-        assertThat(testAppUser.getLocation()).isEqualTo(DEFAULT_LOCATION);
         assertThat(testAppUser.getIcon()).isEqualTo(DEFAULT_ICON);
         assertThat(testAppUser.getIconContentType()).isEqualTo(DEFAULT_ICON_CONTENT_TYPE);
-        assertThat(testAppUser.getTransportType()).isEqualTo(UPDATED_TRANSPORT_TYPE);
+        assertThat(testAppUser.getTransportType()).isEqualTo(DEFAULT_TRANSPORT_TYPE);
     }
 
     @Test
@@ -364,7 +353,6 @@ class AppUserResourceIT {
         partialUpdatedAppUser
             .name(UPDATED_NAME)
             .password(UPDATED_PASSWORD)
-            .location(UPDATED_LOCATION)
             .icon(UPDATED_ICON)
             .iconContentType(UPDATED_ICON_CONTENT_TYPE)
             .transportType(UPDATED_TRANSPORT_TYPE);
@@ -383,7 +371,6 @@ class AppUserResourceIT {
         AppUser testAppUser = appUserList.get(appUserList.size() - 1);
         assertThat(testAppUser.getName()).isEqualTo(UPDATED_NAME);
         assertThat(testAppUser.getPassword()).isEqualTo(UPDATED_PASSWORD);
-        assertThat(testAppUser.getLocation()).isEqualTo(UPDATED_LOCATION);
         assertThat(testAppUser.getIcon()).isEqualTo(UPDATED_ICON);
         assertThat(testAppUser.getIconContentType()).isEqualTo(UPDATED_ICON_CONTENT_TYPE);
         assertThat(testAppUser.getTransportType()).isEqualTo(UPDATED_TRANSPORT_TYPE);

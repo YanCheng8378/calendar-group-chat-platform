@@ -37,9 +37,6 @@ class EventResourceIT {
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
 
-    private static final String DEFAULT_LOCATION = "AAAAAAAAAA";
-    private static final String UPDATED_LOCATION = "BBBBBBBBBB";
-
     private static final String DEFAULT_VOTING = "AAAAAAAAAA";
     private static final String UPDATED_VOTING = "BBBBBBBBBB";
 
@@ -76,7 +73,6 @@ class EventResourceIT {
         Event event = new Event()
             .name(DEFAULT_NAME)
             .description(DEFAULT_DESCRIPTION)
-            .location(DEFAULT_LOCATION)
             .voting(DEFAULT_VOTING)
             .startTime(DEFAULT_START_TIME)
             .endTime(DEFAULT_END_TIME);
@@ -93,7 +89,6 @@ class EventResourceIT {
         Event event = new Event()
             .name(UPDATED_NAME)
             .description(UPDATED_DESCRIPTION)
-            .location(UPDATED_LOCATION)
             .voting(UPDATED_VOTING)
             .startTime(UPDATED_START_TIME)
             .endTime(UPDATED_END_TIME);
@@ -120,7 +115,6 @@ class EventResourceIT {
         Event testEvent = eventList.get(eventList.size() - 1);
         assertThat(testEvent.getName()).isEqualTo(DEFAULT_NAME);
         assertThat(testEvent.getDescription()).isEqualTo(DEFAULT_DESCRIPTION);
-        assertThat(testEvent.getLocation()).isEqualTo(DEFAULT_LOCATION);
         assertThat(testEvent.getVoting()).isEqualTo(DEFAULT_VOTING);
         assertThat(testEvent.getStartTime()).isEqualTo(DEFAULT_START_TIME);
         assertThat(testEvent.getEndTime()).isEqualTo(DEFAULT_END_TIME);
@@ -158,7 +152,6 @@ class EventResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(event.getId().intValue())))
             .andExpect(jsonPath("$.[*].name").value(hasItem(DEFAULT_NAME)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].location").value(hasItem(DEFAULT_LOCATION)))
             .andExpect(jsonPath("$.[*].voting").value(hasItem(DEFAULT_VOTING)))
             .andExpect(jsonPath("$.[*].startTime").value(hasItem(DEFAULT_START_TIME.toString())))
             .andExpect(jsonPath("$.[*].endTime").value(hasItem(DEFAULT_END_TIME.toString())));
@@ -178,7 +171,6 @@ class EventResourceIT {
             .andExpect(jsonPath("$.id").value(event.getId().intValue()))
             .andExpect(jsonPath("$.name").value(DEFAULT_NAME))
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
-            .andExpect(jsonPath("$.location").value(DEFAULT_LOCATION))
             .andExpect(jsonPath("$.voting").value(DEFAULT_VOTING))
             .andExpect(jsonPath("$.startTime").value(DEFAULT_START_TIME.toString()))
             .andExpect(jsonPath("$.endTime").value(DEFAULT_END_TIME.toString()));
@@ -206,7 +198,6 @@ class EventResourceIT {
         updatedEvent
             .name(UPDATED_NAME)
             .description(UPDATED_DESCRIPTION)
-            .location(UPDATED_LOCATION)
             .voting(UPDATED_VOTING)
             .startTime(UPDATED_START_TIME)
             .endTime(UPDATED_END_TIME);
@@ -225,7 +216,6 @@ class EventResourceIT {
         Event testEvent = eventList.get(eventList.size() - 1);
         assertThat(testEvent.getName()).isEqualTo(UPDATED_NAME);
         assertThat(testEvent.getDescription()).isEqualTo(UPDATED_DESCRIPTION);
-        assertThat(testEvent.getLocation()).isEqualTo(UPDATED_LOCATION);
         assertThat(testEvent.getVoting()).isEqualTo(UPDATED_VOTING);
         assertThat(testEvent.getStartTime()).isEqualTo(UPDATED_START_TIME);
         assertThat(testEvent.getEndTime()).isEqualTo(UPDATED_END_TIME);
@@ -315,7 +305,6 @@ class EventResourceIT {
         Event testEvent = eventList.get(eventList.size() - 1);
         assertThat(testEvent.getName()).isEqualTo(DEFAULT_NAME);
         assertThat(testEvent.getDescription()).isEqualTo(UPDATED_DESCRIPTION);
-        assertThat(testEvent.getLocation()).isEqualTo(DEFAULT_LOCATION);
         assertThat(testEvent.getVoting()).isEqualTo(DEFAULT_VOTING);
         assertThat(testEvent.getStartTime()).isEqualTo(DEFAULT_START_TIME);
         assertThat(testEvent.getEndTime()).isEqualTo(DEFAULT_END_TIME);
@@ -336,7 +325,6 @@ class EventResourceIT {
         partialUpdatedEvent
             .name(UPDATED_NAME)
             .description(UPDATED_DESCRIPTION)
-            .location(UPDATED_LOCATION)
             .voting(UPDATED_VOTING)
             .startTime(UPDATED_START_TIME)
             .endTime(UPDATED_END_TIME);
@@ -355,7 +343,6 @@ class EventResourceIT {
         Event testEvent = eventList.get(eventList.size() - 1);
         assertThat(testEvent.getName()).isEqualTo(UPDATED_NAME);
         assertThat(testEvent.getDescription()).isEqualTo(UPDATED_DESCRIPTION);
-        assertThat(testEvent.getLocation()).isEqualTo(UPDATED_LOCATION);
         assertThat(testEvent.getVoting()).isEqualTo(UPDATED_VOTING);
         assertThat(testEvent.getStartTime()).isEqualTo(UPDATED_START_TIME);
         assertThat(testEvent.getEndTime()).isEqualTo(UPDATED_END_TIME);

@@ -22,10 +22,6 @@
         <dd>
           <span>{{ appUser.password }}</span>
         </dd>
-        <dt><span>Location</span></dt>
-        <dd>
-          <span>{{ appUser.location }}</span>
-        </dd>
         <dt><span>Icon</span></dt>
         <dd>
           <div *ngIf="appUser.icon">
@@ -43,6 +39,12 @@
         <dd>
           <div *ngIf="appUser.calendar">
             <a [routerLink]="['/calendar', appUser.calendar.id, 'view']">{{ appUser.calendar.id }}</a>
+          </div>
+        </dd>
+        <dt><span>Location</span></dt>
+        <dd>
+          <div *ngIf="appUser.location">
+            <a [routerLink]="['/location', appUser.location.id, 'view']">{{ appUser.location.id }}</a>
           </div>
         </dd>
         <dt><span>Friend</span></dt>

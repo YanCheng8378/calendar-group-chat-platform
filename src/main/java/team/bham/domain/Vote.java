@@ -31,7 +31,7 @@ public class Vote implements Serializable {
     private Instant votedAt;
 
     @ManyToOne
-    @JsonIgnoreProperties(value = { "calendar", "friends", "userGroups", "friendOfs" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "calendar", "location", "friends", "userGroups", "friendOfs" }, allowSetters = true)
     private AppUser user;
 
     @ManyToOne

@@ -49,7 +49,7 @@ public class Poll implements Serializable {
     private Set<VoteOption> voteOptions = new HashSet<>();
 
     @ManyToOne
-    @JsonIgnoreProperties(value = { "calendar", "friends", "userGroups", "friendOfs" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "calendar", "location", "friends", "userGroups", "friendOfs" }, allowSetters = true)
     private AppUser user;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here

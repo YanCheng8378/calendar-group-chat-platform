@@ -20,9 +20,6 @@
             <column name="description" type="varchar(255)">
                 <constraints nullable="true" />
             </column>
-            <column name="location" type="varchar(255)">
-                <constraints nullable="true" />
-            </column>
             <column name="voting" type="varchar(255)">
                 <constraints nullable="true" />
             </column>
@@ -30,6 +27,9 @@
                 <constraints nullable="true" />
             </column>
             <column name="end_time" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="location_id" type="bigint">
                 <constraints nullable="true" />
             </column>
             <column name="calendar_id" type="bigint">
@@ -63,7 +63,6 @@
             <column name="id" type="numeric"/>
             <column name="name" type="string"/>
             <column name="description" type="string"/>
-            <column name="location" type="string"/>
             <column name="voting" type="string"/>
             <column name="start_time" type="date"/>
             <column name="end_time" type="date"/>

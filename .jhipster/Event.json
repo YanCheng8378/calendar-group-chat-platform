@@ -14,10 +14,6 @@
       "fieldType": "String"
     },
     {
-      "fieldName": "location",
-      "fieldType": "String"
-    },
-    {
       "fieldName": "voting",
       "fieldType": "String"
     },
@@ -36,6 +32,11 @@
   "pagination": "no",
   "readOnly": false,
   "relationships": [
+    {
+      "otherEntityName": "location",
+      "relationshipName": "location",
+      "relationshipType": "many-to-one"
+    },
     {
       "otherEntityName": "calendar",
       "otherEntityRelationshipName": "event",

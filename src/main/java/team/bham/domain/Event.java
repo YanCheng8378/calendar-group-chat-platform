@@ -30,9 +30,6 @@ public class Event implements Serializable {
     @Column(name = "description")
     private String description;
 
-    @Column(name = "location")
-    private String location;
-
     @Column(name = "voting")
     private String voting;
 
@@ -41,6 +38,9 @@ public class Event implements Serializable {
 
     @Column(name = "end_time")
     private Instant endTime;
+
+    @ManyToOne
+    private Location location;
 
     @ManyToOne
     @JsonIgnoreProperties(value = { "events", "eventTags" }, allowSetters = true)
@@ -91,19 +91,6 @@ public class Event implements Serializable {
         this.description = description;
     }
 
-    public String getLocation() {
-        return this.location;
-    }
-
-    public Event location(String location) {
-        this.setLocation(location);
-        return this;
-    }
-
-    public void setLocation(String location) {
-        this.location = location;
-    }
-
     public String getVoting() {
         return this.voting;
     }
@@ -141,6 +128,19 @@ public class Event implements Serializable {
 
     public void setEndTime(Instant endTime) {
         this.endTime = endTime;
+    }
+
+    public Location getLocation() {
+        return this.location;
+    }
+
+    public void setLocation(Location location) {
+        this.location = location;
+    }
+
+    public Event location(Location location) {
+        this.setLocation(location);
+        return this;
     }
 
     public Calendar getCalendar() {
@@ -195,7 +195,6 @@ public class Event implements Serializable {
             "id=" + getId() +
             ", name='" + getName() + "'" +
             ", description='" + getDescription() + "'" +
-            ", location='" + getLocation() + "'" +
             ", voting='" + getVoting() + "'" +
             ", startTime='" + getStartTime() + "'" +
             ", endTime='" + getEndTime() + "'" +

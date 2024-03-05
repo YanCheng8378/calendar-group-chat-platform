@@ -1,9 +1,9 @@
 export enum TransportType {
-  Foot = 'Foot',
+  FOOT = 'FOOT',
 
-  Car = 'Car',
+  CAR = 'CAR',
 
-  Cycling = 'Cycling',
+  CYCLING = 'CYCLING',
 
-  Transit = 'Transit',
+  TRANSIT = 'TRANSIT',
 }

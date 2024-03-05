@@ -20,11 +20,11 @@ type AppUserFormGroupContent = {
   id: FormControl<IAppUser['id'] | NewAppUser['id']>;
   name: FormControl<IAppUser['name']>;
   password: FormControl<IAppUser['password']>;
-  location: FormControl<IAppUser['location']>;
   icon: FormControl<IAppUser['icon']>;
   iconContentType: FormControl<IAppUser['iconContentType']>;
   transportType: FormControl<IAppUser['transportType']>;
   calendar: FormControl<IAppUser['calendar']>;
+  location: FormControl<IAppUser['location']>;
   friends: FormControl<IAppUser['friends']>;
   userGroups: FormControl<IAppUser['userGroups']>;
   friendOfs: FormControl<IAppUser['friendOfs']>;
@@ -49,11 +49,11 @@ export class AppUserFormService {
       ),
       name: new FormControl(appUserRawValue.name),
       password: new FormControl(appUserRawValue.password),
-      location: new FormControl(appUserRawValue.location),
       icon: new FormControl(appUserRawValue.icon),
       iconContentType: new FormControl(appUserRawValue.iconContentType),
       transportType: new FormControl(appUserRawValue.transportType),
       calendar: new FormControl(appUserRawValue.calendar),
+      location: new FormControl(appUserRawValue.location),
       friends: new FormControl(appUserRawValue.friends ?? []),
       userGroups: new FormControl(appUserRawValue.userGroups ?? []),
       friendOfs: new FormControl(appUserRawValue.friendOfs ?? []),

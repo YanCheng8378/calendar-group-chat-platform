@@ -22,10 +22,10 @@ describe('Event Form Service', () => {
             id: expect.any(Object),
             name: expect.any(Object),
             description: expect.any(Object),
-            location: expect.any(Object),
             voting: expect.any(Object),
             startTime: expect.any(Object),
             endTime: expect.any(Object),
+            location: expect.any(Object),
             calendar: expect.any(Object),
             eventTag: expect.any(Object),
           })
@@ -40,10 +40,10 @@ describe('Event Form Service', () => {
             id: expect.any(Object),
             name: expect.any(Object),
             description: expect.any(Object),
-            location: expect.any(Object),
             voting: expect.any(Object),
             startTime: expect.any(Object),
             endTime: expect.any(Object),
+            location: expect.any(Object),
             calendar: expect.any(Object),
             eventTag: expect.any(Object),
           })

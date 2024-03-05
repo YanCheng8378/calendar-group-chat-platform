@@ -22,10 +22,6 @@
         <dd>
           <span>{{ event.description }}</span>
         </dd>
-        <dt><span>Location</span></dt>
-        <dd>
-          <span>{{ event.location }}</span>
-        </dd>
         <dt><span>Voting</span></dt>
         <dd>
           <span>{{ event.voting }}</span>
@@ -37,6 +33,12 @@
         <dt><span>End Time</span></dt>
         <dd>
           <span>{{ event.endTime | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span>Location</span></dt>
+        <dd>
+          <div *ngIf="event.location">
+            <a [routerLink]="['/location', event.location.id, 'view']">{{ event.location.id }}</a>
+          </div>
         </dd>
         <dt><span>Calendar</span></dt>
         <dd>

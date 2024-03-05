@@ -41,7 +41,7 @@ public class UserGroup implements Serializable {
     @JoinColumn(unique = true)
     private Calendar calendar;
 
-    @JsonIgnoreProperties(value = { "calendar", "friends", "userGroups", "friendOfs" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "calendar", "location", "friends", "userGroups", "friendOfs" }, allowSetters = true)
     @OneToOne
     @JoinColumn(unique = true)
     private AppUser admin;
@@ -53,7 +53,7 @@ public class UserGroup implements Serializable {
         inverseJoinColumns = @JoinColumn(name = "user_id")
     )
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "calendar", "friends", "userGroups", "friendOfs" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "calendar", "location", "friends", "userGroups", "friendOfs" }, allowSetters = true)
     private Set<AppUser> users = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here

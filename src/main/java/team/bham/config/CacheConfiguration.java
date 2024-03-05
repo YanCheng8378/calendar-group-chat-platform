@@ -67,6 +67,7 @@ public class CacheConfiguration {
             createCache(cm, team.bham.domain.VoteOption.class.getName());
             createCache(cm, team.bham.domain.VoteOption.class.getName() + ".votes");
             createCache(cm, team.bham.domain.Vote.class.getName());
+            createCache(cm, team.bham.domain.Location.class.getName());
             // jhipster-needle-ehcache-add-entry
         };
     }

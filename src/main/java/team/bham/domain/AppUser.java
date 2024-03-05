@@ -32,9 +32,6 @@ public class AppUser implements Serializable {
     @Column(name = "password")
     private String password;
 
-    @Column(name = "location")
-    private String location;
-
     @Lob
     @Column(name = "icon")
     private byte[] icon;
@@ -51,6 +48,9 @@ public class AppUser implements Serializable {
     @JoinColumn(unique = true)
     private Calendar calendar;
 
+    @ManyToOne
+    private Location location;
+
     @ManyToMany
     @JoinTable(
         name = "rel_app_user__friend",
@@ -58,7 +58,7 @@ public class AppUser implements Serializable {
         inverseJoinColumns = @JoinColumn(name = "friend_id")
     )
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "calendar", "friends", "userGroups", "friendOfs" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "calendar", "location", "friends", "userGroups", "friendOfs" }, allowSetters = true)
     private Set<AppUser> friends = new HashSet<>();
 
     @ManyToMany(mappedBy = "users")
@@ -68,7 +68,7 @@ public class AppUser implements Serializable {
 
     @ManyToMany(mappedBy = "friends")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "calendar", "friends", "userGroups", "friendOfs" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "calendar", "location", "friends", "userGroups", "friendOfs" }, allowSetters = true)
     private Set<AppUser> friendOfs = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
@@ -110,19 +110,6 @@ public class AppUser implements Serializable {
 
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    public String getLocation() {
-        return this.location;
-    }
-
-    public AppUser location(String location) {
-        this.setLocation(location);
-        return this;
-    }
-
-    public void setLocation(String location) {
-        this.location = location;
     }
 
     public byte[] getIcon() {
@@ -174,6 +161,19 @@ public class AppUser implements Serializable {
 
     public AppUser calendar(Calendar calendar) {
         this.setCalendar(calendar);
+        return this;
+    }
+
+    public Location getLocation() {
+        return this.location;
+    }
+
+    public void setLocation(Location location) {
+        this.location = location;
+    }
+
+    public AppUser location(Location location) {
+        this.setLocation(location);
         return this;
     }
 
@@ -290,7 +290,6 @@ public class AppUser implements Serializable {
             "id=" + getId() +
             ", name='" + getName() + "'" +
             ", password='" + getPassword() + "'" +
-            ", location='" + getLocation() + "'" +
             ", icon='" + getIcon() + "'" +
             ", iconContentType='" + getIconContentType() + "'" +
             ", transportType='" + getTransportType() + "'" +

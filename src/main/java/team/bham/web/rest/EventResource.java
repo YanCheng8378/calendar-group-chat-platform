@@ -125,9 +125,6 @@ public class EventResource {
                 if (event.getDescription() != null) {
                     existingEvent.setDescription(event.getDescription());
                 }
-                if (event.getLocation() != null) {
-                    existingEvent.setLocation(event.getLocation());
-                }
                 if (event.getVoting() != null) {
                     existingEvent.setVoting(event.getVoting());
                 }

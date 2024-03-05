@@ -50,12 +50,6 @@
               <fa-icon class="p-1" icon="sort"></fa-icon>
             </div>
           </th>
-          <th scope="col" jhiSortBy="location">
-            <div class="d-flex">
-              <span>Location</span>
-              <fa-icon class="p-1" icon="sort"></fa-icon>
-            </div>
-          </th>
           <th scope="col" jhiSortBy="icon">
             <div class="d-flex">
               <span>Icon</span>
@@ -71,6 +65,12 @@
           <th scope="col" jhiSortBy="calendar.id">
             <div class="d-flex">
               <span>Calendar</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="location.id">
+            <div class="d-flex">
+              <span>Location</span>
               <fa-icon class="p-1" icon="sort"></fa-icon>
             </div>
           </th>
@@ -90,7 +90,6 @@
           </td>
           <td>{{ appUser.name }}</td>
           <td>{{ appUser.password }}</td>
-          <td>{{ appUser.location }}</td>
           <td>
             <a *ngIf="appUser.icon" (click)="openFile(appUser.icon, appUser.iconContentType)">
               <img [src]="'data:' + appUser.iconContentType + ';base64,' + appUser.icon" style="max-height: 30px" alt="appUser image" />
@@ -101,6 +100,11 @@
           <td>
             <div *ngIf="appUser.calendar">
               <a [routerLink]="['/calendar', appUser.calendar.id, 'view']">{{ appUser.calendar.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="appUser.location">
+              <a [routerLink]="['/location', appUser.location.id, 'view']">{{ appUser.location.id }}</a>
             </div>
           </td>
           <td>

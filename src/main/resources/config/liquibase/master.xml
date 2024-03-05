@@ -27,6 +27,7 @@
     <include file="config/liquibase/changelog/20240303164449_added_entity_Poll.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20240303164450_added_entity_VoteOption.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20240303164451_added_entity_Vote.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240303213408_added_entity_Location.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
     <include file="config/liquibase/changelog/20240303164442_added_entity_constraints_AppUser.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20240303164443_added_entity_constraints_UserGroup.xml" relativeToChangelogFile="false"/>

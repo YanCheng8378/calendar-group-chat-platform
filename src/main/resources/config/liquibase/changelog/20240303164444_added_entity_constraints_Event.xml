@@ -8,6 +8,12 @@
     -->
     <changeSet id="20240303164444-2" author="jhipster">
 
+        <addForeignKeyConstraint baseColumnNames="location_id"
+                                 baseTableName="event"
+                                 constraintName="fk_event__location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="location"/>
+
         <addForeignKeyConstraint baseColumnNames="calendar_id"
                                  baseTableName="event"
                                  constraintName="fk_event__calendar_id"

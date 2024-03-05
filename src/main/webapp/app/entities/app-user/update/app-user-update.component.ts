@@ -12,6 +12,8 @@ import { EventManager, EventWithContent } from 'app/core/util/event-manager.serv
 import { DataUtils, FileLoadError } from 'app/core/util/data-util.service';
 import { ICalendar } from 'app/entities/calendar/calendar.model';
 import { CalendarService } from 'app/entities/calendar/service/calendar.service';
+import { ILocation } from 'app/entities/location/location.model';
+import { LocationService } from 'app/entities/location/service/location.service';
 import { TransportType } from 'app/entities/enumerations/transport-type.model';
 
 @Component({
@@ -24,6 +26,7 @@ export class AppUserUpdateComponent implements OnInit {
   transportTypeValues = Object.keys(TransportType);
 
   calendarsSharedCollection: ICalendar[] = [];
+  locationsSharedCollection: ILocation[] = [];
   appUsersSharedCollection: IAppUser[] = [];
 
   editForm: AppUserFormGroup = this.appUserFormService.createAppUserFormGroup();
@@ -34,11 +37,14 @@ export class AppUserUpdateComponent implements OnInit {
     protected appUserService: AppUserService,
     protected appUserFormService: AppUserFormService,
     protected calendarService: CalendarService,
+    protected locationService: LocationService,
     protected elementRef: ElementRef,
     protected activatedRoute: ActivatedRoute
   ) {}
 
   compareCalendar = (o1: ICalendar | null, o2: ICalendar | null): boolean => this.calendarService.compareCalendar(o1, o2);
+
+  compareLocation = (o1: ILocation | null, o2: ILocation | null): boolean => this.locationService.compareLocation(o1, o2);
 
   compareAppUser = (o1: IAppUser | null, o2: IAppUser | null): boolean => this.appUserService.compareAppUser(o1, o2);
 
@@ -119,6 +125,10 @@ export class AppUserUpdateComponent implements OnInit {
       this.calendarsSharedCollection,
       appUser.calendar
     );
+    this.locationsSharedCollection = this.locationService.addLocationToCollectionIfMissing<ILocation>(
+      this.locationsSharedCollection,
+      appUser.location
+    );
     this.appUsersSharedCollection = this.appUserService.addAppUserToCollectionIfMissing<IAppUser>(
       this.appUsersSharedCollection,
       ...(appUser.friends ?? [])
@@ -133,6 +143,14 @@ export class AppUserUpdateComponent implements OnInit {
         map((calendars: ICalendar[]) => this.calendarService.addCalendarToCollectionIfMissing<ICalendar>(calendars, this.appUser?.calendar))
       )
       .subscribe((calendars: ICalendar[]) => (this.calendarsSharedCollection = calendars));
+
+    this.locationService
+      .query()
+      .pipe(map((res: HttpResponse<ILocation[]>) => res.body ?? []))
+      .pipe(
+        map((locations: ILocation[]) => this.locationService.addLocationToCollectionIfMissing<ILocation>(locations, this.appUser?.location))
+      )
+      .subscribe((locations: ILocation[]) => (this.locationsSharedCollection = locations));
 
     this.appUserService
       .query()

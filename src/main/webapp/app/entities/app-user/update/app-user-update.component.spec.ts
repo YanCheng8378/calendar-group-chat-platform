@@ -11,6 +11,8 @@ import { AppUserService } from '../service/app-user.service';
 import { IAppUser } from '../app-user.model';
 import { ICalendar } from 'app/entities/calendar/calendar.model';
 import { CalendarService } from 'app/entities/calendar/service/calendar.service';
+import { ILocation } from 'app/entities/location/location.model';
+import { LocationService } from 'app/entities/location/service/location.service';
 
 import { AppUserUpdateComponent } from './app-user-update.component';
 
@@ -21,6 +23,7 @@ describe('AppUser Management Update Component', () => {
   let appUserFormService: AppUserFormService;
   let appUserService: AppUserService;
   let calendarService: CalendarService;
+  let locationService: LocationService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -44,6 +47,7 @@ describe('AppUser Management Update Component', () => {
     appUserFormService = TestBed.inject(AppUserFormService);
     appUserService = TestBed.inject(AppUserService);
     calendarService = TestBed.inject(CalendarService);
+    locationService = TestBed.inject(LocationService);
 
     comp = fixture.componentInstance;
   });
@@ -69,6 +73,28 @@ describe('AppUser Management Update Component', () => {
         ...additionalCalendars.map(expect.objectContaining)
       );
       expect(comp.calendarsSharedCollection).toEqual(expectedCollection);
+    });
+
+    it('Should call Location query and add missing value', () => {
+      const appUser: IAppUser = { id: 456 };
+      const location: ILocation = { id: 74544 };
+      appUser.location = location;
+
+      const locationCollection: ILocation[] = [{ id: 77386 }];
+      jest.spyOn(locationService, 'query').mockReturnValue(of(new HttpResponse({ body: locationCollection })));
+      const additionalLocations = [location];
+      const expectedCollection: ILocation[] = [...additionalLocations, ...locationCollection];
+      jest.spyOn(locationService, 'addLocationToCollectionIfMissing').mockReturnValue(expectedCollection);
+
+      activatedRoute.data = of({ appUser });
+      comp.ngOnInit();
+
+      expect(locationService.query).toHaveBeenCalled();
+      expect(locationService.addLocationToCollectionIfMissing).toHaveBeenCalledWith(
+        locationCollection,
+        ...additionalLocations.map(expect.objectContaining)
+      );
+      expect(comp.locationsSharedCollection).toEqual(expectedCollection);
     });
 
     it('Should call AppUser query and add missing value', () => {
@@ -97,6 +123,8 @@ describe('AppUser Management Update Component', () => {
       const appUser: IAppUser = { id: 456 };
       const calendar: ICalendar = { id: 70151 };
       appUser.calendar = calendar;
+      const location: ILocation = { id: 38734 };
+      appUser.location = location;
       const friend: IAppUser = { id: 26769 };
       appUser.friends = [friend];
 
@@ -104,6 +132,7 @@ describe('AppUser Management Update Component', () => {
       comp.ngOnInit();
 
       expect(comp.calendarsSharedCollection).toContain(calendar);
+      expect(comp.locationsSharedCollection).toContain(location);
       expect(comp.appUsersSharedCollection).toContain(friend);
       expect(comp.appUser).toEqual(appUser);
     });
@@ -185,6 +214,16 @@ describe('AppUser Management Update Component', () => {
         jest.spyOn(calendarService, 'compareCalendar');
         comp.compareCalendar(entity, entity2);
         expect(calendarService.compareCalendar).toHaveBeenCalledWith(entity, entity2);
+      });
+    });
+
+    describe('compareLocation', () => {
+      it('Should forward to locationService', () => {
+        const entity = { id: 123 };
+        const entity2 = { id: 456 };
+        jest.spyOn(locationService, 'compareLocation');
+        comp.compareLocation(entity, entity2);
+        expect(locationService.compareLocation).toHaveBeenCalledWith(entity, entity2);
       });
     });
 

@@ -34,10 +34,10 @@ type EventFormGroupContent = {
   id: FormControl<EventFormRawValue['id'] | NewEvent['id']>;
   name: FormControl<EventFormRawValue['name']>;
   description: FormControl<EventFormRawValue['description']>;
-  location: FormControl<EventFormRawValue['location']>;
   voting: FormControl<EventFormRawValue['voting']>;
   startTime: FormControl<EventFormRawValue['startTime']>;
   endTime: FormControl<EventFormRawValue['endTime']>;
+  location: FormControl<EventFormRawValue['location']>;
   calendar: FormControl<EventFormRawValue['calendar']>;
   eventTag: FormControl<EventFormRawValue['eventTag']>;
 };
@@ -61,10 +61,10 @@ export class EventFormService {
       ),
       name: new FormControl(eventRawValue.name),
       description: new FormControl(eventRawValue.description),
-      location: new FormControl(eventRawValue.location),
       voting: new FormControl(eventRawValue.voting),
       startTime: new FormControl(eventRawValue.startTime),
       endTime: new FormControl(eventRawValue.endTime),
+      location: new FormControl(eventRawValue.location),
       calendar: new FormControl(eventRawValue.calendar),
       eventTag: new FormControl(eventRawValue.eventTag),
     });

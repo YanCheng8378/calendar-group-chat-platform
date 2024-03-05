@@ -20,9 +20,6 @@
             <column name="password" type="varchar(255)">
                 <constraints nullable="true" />
             </column>
-            <column name="location" type="varchar(255)">
-                <constraints nullable="true" />
-            </column>
             <column name="icon" type="${blobType}">
                 <constraints nullable="true" />
             </column>
@@ -34,6 +31,9 @@
             </column>
             <column name="calendar_id" type="bigint">
                 <constraints nullable="true" unique="true" uniqueConstraintName="ux_app_user__calendar_id" />
+            </column>
+            <column name="location_id" type="bigint">
+                <constraints nullable="true" />
             </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
         </createTable>
@@ -72,7 +72,6 @@
             <column name="id" type="numeric"/>
             <column name="name" type="string"/>
             <column name="password" type="string"/>
-            <column name="location" type="string"/>
             <column name="icon" type="blob"/>
             <column name="icon_content_type" type="string"/>
             <column name="transport_type" type="string"/>
