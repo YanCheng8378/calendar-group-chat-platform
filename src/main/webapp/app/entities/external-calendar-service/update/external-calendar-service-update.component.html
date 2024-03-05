@@ -1,0 +1,83 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-external-calendar-service-heading" data-cy="ExternalCalendarServiceCreateUpdateHeading">
+        Create or edit a External Calendar Service
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_serviceType">Service Type</label>
+          <select class="form-control" name="serviceType" formControlName="serviceType" id="field_serviceType" data-cy="serviceType">
+            <option [ngValue]="null"></option>
+            <option *ngFor="let serviceType of serviceTypeValues" [value]="serviceType">serviceType</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_clientId">Client Id</label>
+          <input type="text" class="form-control" name="clientId" id="field_clientId" data-cy="clientId" formControlName="clientId" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_clientSecret">Client Secret</label>
+          <input
+            type="text"
+            class="form-control"
+            name="clientSecret"
+            id="field_clientSecret"
+            data-cy="clientSecret"
+            formControlName="clientSecret"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_refreshToken">Refresh Token</label>
+          <input
+            type="text"
+            class="form-control"
+            name="refreshToken"
+            id="field_refreshToken"
+            data-cy="refreshToken"
+            formControlName="refreshToken"
+          />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_accessToken">Access Token</label>
+          <input
+            type="text"
+            class="form-control"
+            name="accessToken"
+            id="field_accessToken"
+            data-cy="accessToken"
+            formControlName="accessToken"
+          />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

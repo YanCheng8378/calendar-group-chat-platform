@@ -28,18 +28,22 @@ type EventFormRawValue = FormValueOf<IEvent>;
 
 type NewEventFormRawValue = FormValueOf<NewEvent>;
 
-type EventFormDefaults = Pick<NewEvent, 'id' | 'startTime' | 'endTime'>;
+type EventFormDefaults = Pick<NewEvent, 'id' | 'startTime' | 'endTime' | 'users'>;
 
 type EventFormGroupContent = {
   id: FormControl<EventFormRawValue['id'] | NewEvent['id']>;
   name: FormControl<EventFormRawValue['name']>;
   description: FormControl<EventFormRawValue['description']>;
-  voting: FormControl<EventFormRawValue['voting']>;
   startTime: FormControl<EventFormRawValue['startTime']>;
   endTime: FormControl<EventFormRawValue['endTime']>;
+  voting: FormControl<EventFormRawValue['voting']>;
+  importSource: FormControl<EventFormRawValue['importSource']>;
+  importUrl: FormControl<EventFormRawValue['importUrl']>;
   location: FormControl<EventFormRawValue['location']>;
+  users: FormControl<EventFormRawValue['users']>;
   calendar: FormControl<EventFormRawValue['calendar']>;
   eventTag: FormControl<EventFormRawValue['eventTag']>;
+  group: FormControl<EventFormRawValue['group']>;
 };
 
 export type EventFormGroup = FormGroup<EventFormGroupContent>;
@@ -61,12 +65,16 @@ export class EventFormService {
       ),
       name: new FormControl(eventRawValue.name),
       description: new FormControl(eventRawValue.description),
-      voting: new FormControl(eventRawValue.voting),
       startTime: new FormControl(eventRawValue.startTime),
       endTime: new FormControl(eventRawValue.endTime),
+      voting: new FormControl(eventRawValue.voting),
+      importSource: new FormControl(eventRawValue.importSource),
+      importUrl: new FormControl(eventRawValue.importUrl),
       location: new FormControl(eventRawValue.location),
+      users: new FormControl(eventRawValue.users ?? []),
       calendar: new FormControl(eventRawValue.calendar),
       eventTag: new FormControl(eventRawValue.eventTag),
+      group: new FormControl(eventRawValue.group),
     });
   }
 
@@ -91,6 +99,7 @@ export class EventFormService {
       id: null,
       startTime: currentTime,
       endTime: currentTime,
+      users: [],
     };
   }
 
@@ -109,6 +118,7 @@ export class EventFormService {
       ...event,
       startTime: event.startTime ? event.startTime.format(DATE_TIME_FORMAT) : undefined,
       endTime: event.endTime ? event.endTime.format(DATE_TIME_FORMAT) : undefined,
+      users: event.users ?? [],
     };
   }
 }

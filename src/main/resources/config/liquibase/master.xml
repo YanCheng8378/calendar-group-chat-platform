@@ -17,26 +17,28 @@
     <property name="datetimeType" value="datetime" dbms="postgresql"/>
 
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164442_added_entity_AppUser.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164443_added_entity_UserGroup.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164444_added_entity_Event.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164445_added_entity_EventTag.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164446_added_entity_Calendar.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164447_added_entity_Weather.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164448_added_entity_Message.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164449_added_entity_Poll.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164450_added_entity_VoteOption.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164451_added_entity_Vote.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303213408_added_entity_Location.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175805_added_entity_AppUser.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175806_added_entity_UserGroup.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175807_added_entity_Event.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175808_added_entity_EventTag.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175809_added_entity_Calendar.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175810_added_entity_Weather.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175811_added_entity_ExternalCalendarService.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175812_added_entity_Message.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175813_added_entity_Poll.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175814_added_entity_VoteOption.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175815_added_entity_Vote.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175816_added_entity_Location.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
-    <include file="config/liquibase/changelog/20240303164442_added_entity_constraints_AppUser.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164443_added_entity_constraints_UserGroup.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164444_added_entity_constraints_Event.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164445_added_entity_constraints_EventTag.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164448_added_entity_constraints_Message.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164449_added_entity_constraints_Poll.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164450_added_entity_constraints_VoteOption.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20240303164451_added_entity_constraints_Vote.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175805_added_entity_constraints_AppUser.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175806_added_entity_constraints_UserGroup.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175807_added_entity_constraints_Event.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175808_added_entity_constraints_EventTag.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175810_added_entity_constraints_Weather.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175812_added_entity_constraints_Message.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175813_added_entity_constraints_Poll.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175814_added_entity_constraints_VoteOption.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240304175815_added_entity_constraints_Vote.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

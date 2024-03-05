@@ -9,6 +9,8 @@ import { of, Subject, from } from 'rxjs';
 import { WeatherFormService } from './weather-form.service';
 import { WeatherService } from '../service/weather.service';
 import { IWeather } from '../weather.model';
+import { ILocation } from 'app/entities/location/location.model';
+import { LocationService } from 'app/entities/location/service/location.service';
 
 import { WeatherUpdateComponent } from './weather-update.component';
 
@@ -18,6 +20,7 @@ describe('Weather Management Update Component', () => {
   let activatedRoute: ActivatedRoute;
   let weatherFormService: WeatherFormService;
   let weatherService: WeatherService;
+  let locationService: LocationService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -40,17 +43,43 @@ describe('Weather Management Update Component', () => {
     activatedRoute = TestBed.inject(ActivatedRoute);
     weatherFormService = TestBed.inject(WeatherFormService);
     weatherService = TestBed.inject(WeatherService);
+    locationService = TestBed.inject(LocationService);
 
     comp = fixture.componentInstance;
   });
 
   describe('ngOnInit', () => {
-    it('Should update editForm', () => {
+    it('Should call Location query and add missing value', () => {
       const weather: IWeather = { id: 456 };
+      const location: ILocation = { id: 65993 };
+      weather.location = location;
+
+      const locationCollection: ILocation[] = [{ id: 28600 }];
+      jest.spyOn(locationService, 'query').mockReturnValue(of(new HttpResponse({ body: locationCollection })));
+      const additionalLocations = [location];
+      const expectedCollection: ILocation[] = [...additionalLocations, ...locationCollection];
+      jest.spyOn(locationService, 'addLocationToCollectionIfMissing').mockReturnValue(expectedCollection);
 
       activatedRoute.data = of({ weather });
       comp.ngOnInit();
 
+      expect(locationService.query).toHaveBeenCalled();
+      expect(locationService.addLocationToCollectionIfMissing).toHaveBeenCalledWith(
+        locationCollection,
+        ...additionalLocations.map(expect.objectContaining)
+      );
+      expect(comp.locationsSharedCollection).toEqual(expectedCollection);
+    });
+
+    it('Should update editForm', () => {
+      const weather: IWeather = { id: 456 };
+      const location: ILocation = { id: 49205 };
+      weather.location = location;
+
+      activatedRoute.data = of({ weather });
+      comp.ngOnInit();
+
+      expect(comp.locationsSharedCollection).toContain(location);
       expect(comp.weather).toEqual(weather);
     });
   });
@@ -120,6 +149,18 @@ describe('Weather Management Update Component', () => {
       expect(weatherService.update).toHaveBeenCalled();
       expect(comp.isSaving).toEqual(false);
       expect(comp.previousState).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Compare relationships', () => {
+    describe('compareLocation', () => {
+      it('Should forward to locationService', () => {
+        const entity = { id: 123 };
+        const entity2 = { id: 456 };
+        jest.spyOn(locationService, 'compareLocation');
+        comp.compareLocation(entity, entity2);
+        expect(locationService.compareLocation).toHaveBeenCalledWith(entity, entity2);
+      });
     });
   });
 });

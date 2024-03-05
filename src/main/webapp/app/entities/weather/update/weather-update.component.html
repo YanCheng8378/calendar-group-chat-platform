@@ -12,11 +12,6 @@
         </div>
 
         <div class="row mb-3">
-          <label class="form-label" for="field_location">Location</label>
-          <input type="text" class="form-control" name="location" id="field_location" data-cy="location" formControlName="location" />
-        </div>
-
-        <div class="row mb-3">
           <label class="form-label" for="field_startTime">Start Time</label>
           <div class="d-flex">
             <input
@@ -94,6 +89,21 @@
           </div>
           <input type="hidden" class="form-control" name="icon" id="field_icon" data-cy="icon" formControlName="icon" />
           <input type="hidden" class="form-control" name="iconContentType" id="field_iconContentType" formControlName="iconContentType" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_location">Location</label>
+          <select
+            class="form-control"
+            id="field_location"
+            data-cy="location"
+            name="location"
+            formControlName="location"
+            [compareWith]="compareLocation"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="locationOption" *ngFor="let locationOption of locationsSharedCollection">{{ locationOption.id }}</option>
+          </select>
         </div>
       </div>
 

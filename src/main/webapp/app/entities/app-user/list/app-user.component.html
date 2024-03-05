@@ -68,6 +68,12 @@
               <fa-icon class="p-1" icon="sort"></fa-icon>
             </div>
           </th>
+          <th scope="col" jhiSortBy="externalCalendarService.id">
+            <div class="d-flex">
+              <span>External Calendar Service</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
           <th scope="col" jhiSortBy="location.id">
             <div class="d-flex">
               <span>Location</span>
@@ -100,6 +106,13 @@
           <td>
             <div *ngIf="appUser.calendar">
               <a [routerLink]="['/calendar', appUser.calendar.id, 'view']">{{ appUser.calendar.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="appUser.externalCalendarService">
+              <a [routerLink]="['/external-calendar-service', appUser.externalCalendarService.id, 'view']">{{
+                appUser.externalCalendarService.id
+              }}</a>
             </div>
           </td>
           <td>

@@ -1,6 +1,6 @@
 {
   "applications": "*",
-  "changelogDate": "20240303164444",
+  "changelogDate": "20240304175807",
   "dto": "no",
   "embedded": false,
   "entityTableName": "event",
@@ -14,16 +14,25 @@
       "fieldType": "String"
     },
     {
-      "fieldName": "voting",
-      "fieldType": "String"
-    },
-    {
       "fieldName": "startTime",
       "fieldType": "Instant"
     },
     {
       "fieldName": "endTime",
       "fieldType": "Instant"
+    },
+    {
+      "fieldName": "voting",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "importSource",
+      "fieldType": "SourceType",
+      "fieldValues": "Google,Outlook,AppleiCloud,ImportFile,Link"
+    },
+    {
+      "fieldName": "importUrl",
+      "fieldType": "String"
     }
   ],
   "fluentMethods": true,
@@ -38,6 +47,13 @@
       "relationshipType": "many-to-one"
     },
     {
+      "otherEntityName": "appUser",
+      "otherEntityRelationshipName": "event",
+      "ownerSide": true,
+      "relationshipName": "user",
+      "relationshipType": "many-to-many"
+    },
+    {
       "otherEntityName": "calendar",
       "otherEntityRelationshipName": "event",
       "relationshipName": "calendar",
@@ -47,6 +63,12 @@
       "otherEntityName": "eventTag",
       "otherEntityRelationshipName": "event",
       "relationshipName": "eventTag",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "userGroup",
+      "otherEntityRelationshipName": "event",
+      "relationshipName": "group",
       "relationshipType": "many-to-one"
     }
   ],

@@ -24,12 +24,7 @@ import { FooterComponent } from './layouts/footer/footer.component';
 import { PageRibbonComponent } from './layouts/profiles/page-ribbon.component';
 import { ErrorComponent } from './layouts/error/error.component';
 import { GroupComponent } from './group/group.component';
-import { CalendarComponent } from './calendar/calendar.component';
-import { CgroupComponent } from './cgroup/cgroup.component';
-import { CreateComponent } from './cgroup/create/create.component';
-import { LocationsuggestionComponent } from './cgroup/calendar/locationsuggestion/locationsuggestion.component';
-import { LinkComponent } from './link/link.component';
-import { FriendsComponent } from './friends/friends.component';
+import { ConnectComponent } from './connect/connect.component';
 
 @NgModule({
   imports: [
@@ -49,19 +44,7 @@ import { FriendsComponent } from './friends/friends.component';
     { provide: NgbDateAdapter, useClass: NgbDateDayjsAdapter },
     httpInterceptorProviders,
   ],
-  declarations: [
-    MainComponent,
-    NavbarComponent,
-    ErrorComponent,
-    PageRibbonComponent,
-    FooterComponent,
-    CalendarComponent,
-    CgroupComponent,
-    CreateComponent,
-    LocationsuggestionComponent,
-    LinkComponent,
-    FriendsComponent,
-  ],
+  declarations: [MainComponent, NavbarComponent, ErrorComponent, PageRibbonComponent, FooterComponent, ConnectComponent],
   bootstrap: [MainComponent],
 })
 export class AppModule {

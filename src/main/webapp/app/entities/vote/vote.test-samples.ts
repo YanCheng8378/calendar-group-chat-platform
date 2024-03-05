@@ -8,13 +8,13 @@ export const sampleWithRequiredData: IVote = {
 
 export const sampleWithPartialData: IVote = {
   id: 72140,
-  votedAt: dayjs('2024-03-03T14:34'),
+  votedAt: dayjs('2024-03-04T15:47'),
 };
 
 export const sampleWithFullData: IVote = {
   id: 53795,
   voteId: 35772,
-  votedAt: dayjs('2024-03-03T15:24'),
+  votedAt: dayjs('2024-03-04T16:37'),
 };
 
 export const sampleWithNewData: NewVote = {

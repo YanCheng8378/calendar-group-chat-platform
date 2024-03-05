@@ -25,10 +25,12 @@ describe('AppUser Form Service', () => {
             icon: expect.any(Object),
             transportType: expect.any(Object),
             calendar: expect.any(Object),
+            externalCalendarService: expect.any(Object),
             location: expect.any(Object),
             friends: expect.any(Object),
             userGroups: expect.any(Object),
             friendOfs: expect.any(Object),
+            events: expect.any(Object),
           })
         );
       });
@@ -44,10 +46,12 @@ describe('AppUser Form Service', () => {
             icon: expect.any(Object),
             transportType: expect.any(Object),
             calendar: expect.any(Object),
+            externalCalendarService: expect.any(Object),
             location: expect.any(Object),
             friends: expect.any(Object),
             userGroups: expect.any(Object),
             friendOfs: expect.any(Object),
+            events: expect.any(Object),
           })
         );
       });

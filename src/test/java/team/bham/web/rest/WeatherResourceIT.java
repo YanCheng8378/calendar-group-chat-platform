@@ -33,9 +33,6 @@ import team.bham.repository.WeatherRepository;
 @WithMockUser
 class WeatherResourceIT {
 
-    private static final String DEFAULT_LOCATION = "AAAAAAAAAA";
-    private static final String UPDATED_LOCATION = "BBBBBBBBBB";
-
     private static final Instant DEFAULT_START_TIME = Instant.ofEpochMilli(0L);
     private static final Instant UPDATED_START_TIME = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
@@ -48,8 +45,8 @@ class WeatherResourceIT {
     private static final Double DEFAULT_PRECIPITATION_PROBABILITY = 1D;
     private static final Double UPDATED_PRECIPITATION_PROBABILITY = 2D;
 
-    private static final WeatherType DEFAULT_WEATHER_TYPE = WeatherType.LightRain;
-    private static final WeatherType UPDATED_WEATHER_TYPE = WeatherType.ModerateRain;
+    private static final WeatherType DEFAULT_WEATHER_TYPE = WeatherType.Sunny;
+    private static final WeatherType UPDATED_WEATHER_TYPE = WeatherType.Cloudy;
 
     private static final byte[] DEFAULT_ICON = TestUtil.createByteArray(1, "0");
     private static final byte[] UPDATED_ICON = TestUtil.createByteArray(1, "1");
@@ -81,7 +78,6 @@ class WeatherResourceIT {
      */
     public static Weather createEntity(EntityManager em) {
         Weather weather = new Weather()
-            .location(DEFAULT_LOCATION)
             .startTime(DEFAULT_START_TIME)
             .endTime(DEFAULT_END_TIME)
             .rainfall(DEFAULT_RAINFALL)
@@ -100,7 +96,6 @@ class WeatherResourceIT {
      */
     public static Weather createUpdatedEntity(EntityManager em) {
         Weather weather = new Weather()
-            .location(UPDATED_LOCATION)
             .startTime(UPDATED_START_TIME)
             .endTime(UPDATED_END_TIME)
             .rainfall(UPDATED_RAINFALL)
@@ -129,7 +124,6 @@ class WeatherResourceIT {
         List<Weather> weatherList = weatherRepository.findAll();
         assertThat(weatherList).hasSize(databaseSizeBeforeCreate + 1);
         Weather testWeather = weatherList.get(weatherList.size() - 1);
-        assertThat(testWeather.getLocation()).isEqualTo(DEFAULT_LOCATION);
         assertThat(testWeather.getStartTime()).isEqualTo(DEFAULT_START_TIME);
         assertThat(testWeather.getEndTime()).isEqualTo(DEFAULT_END_TIME);
         assertThat(testWeather.getRainfall()).isEqualTo(DEFAULT_RAINFALL);
@@ -169,7 +163,6 @@ class WeatherResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(weather.getId().intValue())))
-            .andExpect(jsonPath("$.[*].location").value(hasItem(DEFAULT_LOCATION)))
             .andExpect(jsonPath("$.[*].startTime").value(hasItem(DEFAULT_START_TIME.toString())))
             .andExpect(jsonPath("$.[*].endTime").value(hasItem(DEFAULT_END_TIME.toString())))
             .andExpect(jsonPath("$.[*].rainfall").value(hasItem(DEFAULT_RAINFALL.doubleValue())))
@@ -191,7 +184,6 @@ class WeatherResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(weather.getId().intValue()))
-            .andExpect(jsonPath("$.location").value(DEFAULT_LOCATION))
             .andExpect(jsonPath("$.startTime").value(DEFAULT_START_TIME.toString()))
             .andExpect(jsonPath("$.endTime").value(DEFAULT_END_TIME.toString()))
             .andExpect(jsonPath("$.rainfall").value(DEFAULT_RAINFALL.doubleValue()))
@@ -221,7 +213,6 @@ class WeatherResourceIT {
         // Disconnect from session so that the updates on updatedWeather are not directly saved in db
         em.detach(updatedWeather);
         updatedWeather
-            .location(UPDATED_LOCATION)
             .startTime(UPDATED_START_TIME)
             .endTime(UPDATED_END_TIME)
             .rainfall(UPDATED_RAINFALL)
@@ -242,7 +233,6 @@ class WeatherResourceIT {
         List<Weather> weatherList = weatherRepository.findAll();
         assertThat(weatherList).hasSize(databaseSizeBeforeUpdate);
         Weather testWeather = weatherList.get(weatherList.size() - 1);
-        assertThat(testWeather.getLocation()).isEqualTo(UPDATED_LOCATION);
         assertThat(testWeather.getStartTime()).isEqualTo(UPDATED_START_TIME);
         assertThat(testWeather.getEndTime()).isEqualTo(UPDATED_END_TIME);
         assertThat(testWeather.getRainfall()).isEqualTo(UPDATED_RAINFALL);
@@ -321,11 +311,12 @@ class WeatherResourceIT {
         partialUpdatedWeather.setId(weather.getId());
 
         partialUpdatedWeather
-            .startTime(UPDATED_START_TIME)
             .endTime(UPDATED_END_TIME)
             .rainfall(UPDATED_RAINFALL)
             .precipitationProbability(UPDATED_PRECIPITATION_PROBABILITY)
-            .weatherType(UPDATED_WEATHER_TYPE);
+            .weatherType(UPDATED_WEATHER_TYPE)
+            .icon(UPDATED_ICON)
+            .iconContentType(UPDATED_ICON_CONTENT_TYPE);
 
         restWeatherMockMvc
             .perform(
@@ -339,14 +330,13 @@ class WeatherResourceIT {
         List<Weather> weatherList = weatherRepository.findAll();
         assertThat(weatherList).hasSize(databaseSizeBeforeUpdate);
         Weather testWeather = weatherList.get(weatherList.size() - 1);
-        assertThat(testWeather.getLocation()).isEqualTo(DEFAULT_LOCATION);
-        assertThat(testWeather.getStartTime()).isEqualTo(UPDATED_START_TIME);
+        assertThat(testWeather.getStartTime()).isEqualTo(DEFAULT_START_TIME);
         assertThat(testWeather.getEndTime()).isEqualTo(UPDATED_END_TIME);
         assertThat(testWeather.getRainfall()).isEqualTo(UPDATED_RAINFALL);
         assertThat(testWeather.getPrecipitationProbability()).isEqualTo(UPDATED_PRECIPITATION_PROBABILITY);
         assertThat(testWeather.getWeatherType()).isEqualTo(UPDATED_WEATHER_TYPE);
-        assertThat(testWeather.getIcon()).isEqualTo(DEFAULT_ICON);
-        assertThat(testWeather.getIconContentType()).isEqualTo(DEFAULT_ICON_CONTENT_TYPE);
+        assertThat(testWeather.getIcon()).isEqualTo(UPDATED_ICON);
+        assertThat(testWeather.getIconContentType()).isEqualTo(UPDATED_ICON_CONTENT_TYPE);
     }
 
     @Test
@@ -362,7 +352,6 @@ class WeatherResourceIT {
         partialUpdatedWeather.setId(weather.getId());
 
         partialUpdatedWeather
-            .location(UPDATED_LOCATION)
             .startTime(UPDATED_START_TIME)
             .endTime(UPDATED_END_TIME)
             .rainfall(UPDATED_RAINFALL)
@@ -383,7 +372,6 @@ class WeatherResourceIT {
         List<Weather> weatherList = weatherRepository.findAll();
         assertThat(weatherList).hasSize(databaseSizeBeforeUpdate);
         Weather testWeather = weatherList.get(weatherList.size() - 1);
-        assertThat(testWeather.getLocation()).isEqualTo(UPDATED_LOCATION);
         assertThat(testWeather.getStartTime()).isEqualTo(UPDATED_START_TIME);
         assertThat(testWeather.getEndTime()).isEqualTo(UPDATED_END_TIME);
         assertThat(testWeather.getRainfall()).isEqualTo(UPDATED_RAINFALL);

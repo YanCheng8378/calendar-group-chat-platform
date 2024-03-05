@@ -1,0 +1,39 @@
+<div class="chat-box">
+  <div class="chat-header">
+    <span class="group-name">Group 17</span>
+    <button type="button" class="btn btn-warning btn-round" (click)="openModal()"><i class="fa fa-heart"></i>Vote</button>
+  </div>
+  <div *ngIf="showModal" class="modals">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Polls</h3>
+        <span (click)="closeModal()" class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="poll-title-input" placeholder="where to play basketball" [(ngModel)]="pollTitle" />
+        <div class="poll-options">
+          <label *ngFor="let option of options">
+            <input type="radio" name="pollOption" [(ngModel)]="selectedOption" [value]="option" />
+            {{ option.label }}
+          </label>
+          <!-- Button to add more options -->
+          <button (click)="addOption()">+ add option</button>
+        </div>
+        <div class="poll-controls">
+          <label> <input type="checkbox" [(ngModel)]="recordName" /> Record the name of the respondent </label>
+          <label> <input type="checkbox" [(ngModel)]="shareResults" /> Share results with respondents </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button (click)="launchPoll()">Preview</button>
+      </div>
+    </div>
+  </div>
+  <div class="chat-messages">
+    <!-- The chat message will be displayed here -->
+  </div>
+  <div class="chat-footer">
+    <input type="text" class="chat-input" placeholder="Enter a message..." />
+    <button class="send-button">Send</button>
+  </div>
+</div>

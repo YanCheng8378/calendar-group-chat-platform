@@ -11,6 +11,10 @@ Navbar
   color: $navbar-dark-color;
 }
 
+.navbar {
+  z-index: 1500;
+}
+
 .profile-image {
   height: 1.75em;
   width: 1.75em;

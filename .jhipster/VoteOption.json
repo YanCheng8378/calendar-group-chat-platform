@@ -1,6 +1,6 @@
 {
   "applications": "*",
-  "changelogDate": "20240303164450",
+  "changelogDate": "20240304175814",
   "dto": "no",
   "embedded": false,
   "entityTableName": "vote_option",

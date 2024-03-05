@@ -32,7 +32,6 @@ type WeatherFormDefaults = Pick<NewWeather, 'id' | 'startTime' | 'endTime'>;
 
 type WeatherFormGroupContent = {
   id: FormControl<WeatherFormRawValue['id'] | NewWeather['id']>;
-  location: FormControl<WeatherFormRawValue['location']>;
   startTime: FormControl<WeatherFormRawValue['startTime']>;
   endTime: FormControl<WeatherFormRawValue['endTime']>;
   rainfall: FormControl<WeatherFormRawValue['rainfall']>;
@@ -40,6 +39,7 @@ type WeatherFormGroupContent = {
   weatherType: FormControl<WeatherFormRawValue['weatherType']>;
   icon: FormControl<WeatherFormRawValue['icon']>;
   iconContentType: FormControl<WeatherFormRawValue['iconContentType']>;
+  location: FormControl<WeatherFormRawValue['location']>;
 };
 
 export type WeatherFormGroup = FormGroup<WeatherFormGroupContent>;
@@ -59,7 +59,6 @@ export class WeatherFormService {
           validators: [Validators.required],
         }
       ),
-      location: new FormControl(weatherRawValue.location),
       startTime: new FormControl(weatherRawValue.startTime),
       endTime: new FormControl(weatherRawValue.endTime),
       rainfall: new FormControl(weatherRawValue.rainfall),
@@ -67,6 +66,7 @@ export class WeatherFormService {
       weatherType: new FormControl(weatherRawValue.weatherType),
       icon: new FormControl(weatherRawValue.icon),
       iconContentType: new FormControl(weatherRawValue.iconContentType),
+      location: new FormControl(weatherRawValue.location),
     });
   }
 

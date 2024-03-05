@@ -18,7 +18,7 @@ export const sampleWithFullData: IAppUser = {
   password: 'Mountains',
   icon: '../fake-data/blob/hipster.png',
   iconContentType: 'unknown',
-  transportType: TransportType['FOOT'],
+  transportType: TransportType['Walk'],
 };
 
 export const sampleWithNewData: NewAppUser = {

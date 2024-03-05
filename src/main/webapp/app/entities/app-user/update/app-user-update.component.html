@@ -76,6 +76,26 @@
         </div>
 
         <div class="row mb-3">
+          <label class="form-label" for="field_externalCalendarService">External Calendar Service</label>
+          <select
+            class="form-control"
+            id="field_externalCalendarService"
+            data-cy="externalCalendarService"
+            name="externalCalendarService"
+            formControlName="externalCalendarService"
+            [compareWith]="compareExternalCalendarService"
+          >
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="externalCalendarServiceOption"
+              *ngFor="let externalCalendarServiceOption of externalCalendarServicesSharedCollection"
+            >
+              {{ externalCalendarServiceOption.id }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
           <label class="form-label" for="field_location">Location</label>
           <select
             class="form-control"

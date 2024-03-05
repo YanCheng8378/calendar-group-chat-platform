@@ -121,9 +121,6 @@ public class WeatherResource {
         Optional<Weather> result = weatherRepository
             .findById(weather.getId())
             .map(existingWeather -> {
-                if (weather.getLocation() != null) {
-                    existingWeather.setLocation(weather.getLocation());
-                }
                 if (weather.getStartTime() != null) {
                     existingWeather.setStartTime(weather.getStartTime());
                 }

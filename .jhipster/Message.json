@@ -1,6 +1,6 @@
 {
   "applications": "*",
-  "changelogDate": "20240303164448",
+  "changelogDate": "20240304175812",
   "dto": "no",
   "embedded": false,
   "entityTableName": "message",

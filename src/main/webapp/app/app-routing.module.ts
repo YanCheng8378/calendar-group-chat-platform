@@ -1,17 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { Routes } from '@angular/router';
 
 import { errorRoute } from './layouts/error/error.route';
 import { navbarRoute } from './layouts/navbar/navbar.route';
 import { DEBUG_INFO_ENABLED } from 'app/app.constants';
 import { Authority } from 'app/config/authority.constants';
-
+import { ConnectComponent } from './connect/connect.component';
 import { UserRouteAccessService } from 'app/core/auth/user-route-access.service';
-
-import { CgroupComponent } from './cgroup/cgroup.component';
-
-const routes: Routes = [{ path: 'cgroup', component: CgroupComponent }];
 
 @NgModule({
   imports: [
@@ -42,8 +37,8 @@ const routes: Routes = [{ path: 'cgroup', component: CgroupComponent }];
           loadChildren: () => import('./group/group.module').then(m => m.GroupsModule),
         },
         {
-          path: 'cgroup',
-          component: CgroupComponent,
+          path: 'connect',
+          component: ConnectComponent,
         },
         navbarRoute,
         ...errorRoute,

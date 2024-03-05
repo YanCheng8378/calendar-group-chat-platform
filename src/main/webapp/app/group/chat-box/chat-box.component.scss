@@ -1,0 +1,158 @@
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.chat-box {
+  padding-top: 60px;
+  top: 0px;
+  position: fixed;
+  right: 0;
+  width: 300px; /* Adjust to desired width */
+  height: 100%;
+  background-color: #f0f0f0; /* Light grey background */
+  display: flex;
+  flex-direction: column;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2); /* Add shadow effect */
+  z-index: 100; /* Make sure the chat box is above the other content */
+}
+
+.chat-header {
+  padding: 10px;
+  background-color: #e9e9e9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+  /*top: 60px;  或者更大，取决于你的navbar的实际高度 */
+  width: 100%; /* 或者是你需要的宽度 */
+}
+
+.group-name {
+  font-weight: bold;
+}
+
+/* Modal box (background) style */
+.modals {
+  position: fixed; /* Hold a fixed position */
+  z-index: 1050; /* Make sure the modal box is above the other content */
+  left: 0;
+  top: 0;
+  width: 100%; /* overall width */
+  height: 100%; /* overall height */
+  overflow: auto; /* Enable scroll bar */
+  background-color: rgba(0, 0, 0, 0.4); /* Translucent background */
+}
+
+/* 模态框内容样式 */
+.modal-content {
+  position: relative;
+  background-color: #fefefe;
+  margin: 10% auto; /* 上下留出空间，并居中对齐 */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%; /* 可以根据需要调整宽度 */
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2); /* 添加阴影效果 */
+  animation: fadeIn 0.5s; /* 这里可以添加一个淡入动画 */
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.poll-title-input {
+  margin-bottom: 1rem;
+}
+
+.poll-options label {
+  display: block;
+}
+
+.poll-controls {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 关闭按钮样式 */
+.close {
+  color: #aaa;
+  position: absolute;
+  top: 10px;
+  right: 25px;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.chat-messages {
+  flex-grow: 1;
+  padding: 10px;
+  overflow-y: auto; /* 超出部分滚动 */
+}
+
+.chat-footer {
+  padding: 10px;
+  background-color: #e9e9e9; /* 聊天底部背景色 */
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input {
+  flex-grow: 1;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px; /* 输入框圆角 */
+}
+
+.send-button {
+  padding: 5px 10px;
+  background-color: #007bff; /* 按钮背景色 */
+  color: white;
+  border: none;
+  border-radius: 5px; /* 按钮圆角 */
+  cursor: pointer; /* 鼠标指针变为手指形状 */
+}
+
+.closed {
+  animation: slideOut 0.3s forwards;
+}

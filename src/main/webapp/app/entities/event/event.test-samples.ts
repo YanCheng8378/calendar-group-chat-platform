@@ -1,5 +1,7 @@
 import dayjs from 'dayjs/esm';
 
+import { SourceType } from 'app/entities/enumerations/source-type.model';
+
 import { IEvent, NewEvent } from './event.model';
 
 export const sampleWithRequiredData: IEvent = {
@@ -7,18 +9,21 @@ export const sampleWithRequiredData: IEvent = {
 };
 
 export const sampleWithPartialData: IEvent = {
-  id: 49201,
-  voting: 'Steel red',
-  endTime: dayjs('2024-03-02T23:21'),
+  id: 13579,
+  startTime: dayjs('2024-03-04T17:19'),
+  voting: 'red',
+  importUrl: 'Maryland withdrawal indigo',
 };
 
 export const sampleWithFullData: IEvent = {
-  id: 58638,
-  name: 'Metal teal',
-  description: 'Rubber SAS Officer',
-  voting: 'coherent',
-  startTime: dayjs('2024-03-03T15:53'),
-  endTime: dayjs('2024-03-02T21:36'),
+  id: 14033,
+  name: 'Outdoors Personal',
+  description: 'Expanded Barbuda',
+  startTime: dayjs('2024-03-04T10:31'),
+  endTime: dayjs('2024-03-04T00:52'),
+  voting: 'transmit generation fuchsia',
+  importSource: SourceType['Google'],
+  importUrl: 'open mint Locks',
 };
 
 export const sampleWithNewData: NewEvent = {

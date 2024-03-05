@@ -7,6 +7,8 @@ import { AccountService } from 'app/core/auth/account.service';
 import { LoginService } from 'app/login/login.service';
 import { ProfileService } from 'app/layouts/profiles/profile.service';
 import { EntityNavbarItems } from 'app/entities/entity-navbar-items';
+import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
+import { faLink } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'jhi-navbar',
@@ -22,11 +24,13 @@ export class NavbarComponent implements OnInit {
   entitiesNavbarItems: any[] = [];
 
   constructor(
+    library: FaIconLibrary,
     private loginService: LoginService,
     private accountService: AccountService,
     private profileService: ProfileService,
     private router: Router
   ) {
+    library.addIcons(faLink);
     if (VERSION) {
       this.version = VERSION.toLowerCase().startsWith('v') ? VERSION : `v${VERSION}`;
     }

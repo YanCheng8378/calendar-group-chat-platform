@@ -14,7 +14,7 @@ type PartialWithRequiredKeyOf<T extends { id: unknown }> = Partial<Omit<T, 'id'>
  */
 type AppUserFormGroupInput = IAppUser | PartialWithRequiredKeyOf<NewAppUser>;
 
-type AppUserFormDefaults = Pick<NewAppUser, 'id' | 'friends' | 'userGroups' | 'friendOfs'>;
+type AppUserFormDefaults = Pick<NewAppUser, 'id' | 'friends' | 'userGroups' | 'friendOfs' | 'events'>;
 
 type AppUserFormGroupContent = {
   id: FormControl<IAppUser['id'] | NewAppUser['id']>;
@@ -24,10 +24,12 @@ type AppUserFormGroupContent = {
   iconContentType: FormControl<IAppUser['iconContentType']>;
   transportType: FormControl<IAppUser['transportType']>;
   calendar: FormControl<IAppUser['calendar']>;
+  externalCalendarService: FormControl<IAppUser['externalCalendarService']>;
   location: FormControl<IAppUser['location']>;
   friends: FormControl<IAppUser['friends']>;
   userGroups: FormControl<IAppUser['userGroups']>;
   friendOfs: FormControl<IAppUser['friendOfs']>;
+  events: FormControl<IAppUser['events']>;
 };
 
 export type AppUserFormGroup = FormGroup<AppUserFormGroupContent>;
@@ -53,10 +55,12 @@ export class AppUserFormService {
       iconContentType: new FormControl(appUserRawValue.iconContentType),
       transportType: new FormControl(appUserRawValue.transportType),
       calendar: new FormControl(appUserRawValue.calendar),
+      externalCalendarService: new FormControl(appUserRawValue.externalCalendarService),
       location: new FormControl(appUserRawValue.location),
       friends: new FormControl(appUserRawValue.friends ?? []),
       userGroups: new FormControl(appUserRawValue.userGroups ?? []),
       friendOfs: new FormControl(appUserRawValue.friendOfs ?? []),
+      events: new FormControl(appUserRawValue.events ?? []),
     });
   }
 
@@ -80,6 +84,7 @@ export class AppUserFormService {
       friends: [],
       userGroups: [],
       friendOfs: [],
+      events: [],
     };
   }
 }

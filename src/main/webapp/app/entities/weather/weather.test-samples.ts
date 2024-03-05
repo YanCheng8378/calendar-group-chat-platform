@@ -9,21 +9,21 @@ export const sampleWithRequiredData: IWeather = {
 };
 
 export const sampleWithPartialData: IWeather = {
-  id: 75197,
-  startTime: dayjs('2024-03-03T09:55'),
-  endTime: dayjs('2024-03-02T17:07'),
-  rainfall: 34261,
-  weatherType: WeatherType['ModerateRain'],
+  id: 40208,
+  endTime: dayjs('2024-03-03T23:55'),
+  rainfall: 28389,
+  precipitationProbability: 98451,
+  icon: '../fake-data/blob/hipster.png',
+  iconContentType: 'unknown',
 };
 
 export const sampleWithFullData: IWeather = {
-  id: 84468,
-  location: 'calculating Berkshire orchid',
-  startTime: dayjs('2024-03-03T06:47'),
-  endTime: dayjs('2024-03-03T06:55'),
-  rainfall: 16404,
-  precipitationProbability: 78475,
-  weatherType: WeatherType['LightRain'],
+  id: 34261,
+  startTime: dayjs('2024-03-04T09:53'),
+  endTime: dayjs('2024-03-03T21:41'),
+  rainfall: 77949,
+  precipitationProbability: 81637,
+  weatherType: WeatherType['ModerateRain'],
   icon: '../fake-data/blob/hipster.png',
   iconContentType: 'unknown',
 };

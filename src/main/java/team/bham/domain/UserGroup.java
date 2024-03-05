@@ -5,6 +5,7 @@ import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 import javax.persistence.*;
+import javax.validation.constraints.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 import team.bham.domain.enumeration.ActivityType;
@@ -26,10 +27,13 @@ public class UserGroup implements Serializable {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "name")
+    @NotNull
+    @Size(min = 1, max = 80)
+    @Column(name = "name", length = 80, nullable = false)
     private String name;
 
-    @Column(name = "description")
+    @Size(max = 500)
+    @Column(name = "description", length = 500)
     private String description;
 
     @Enumerated(EnumType.STRING)
@@ -41,10 +45,18 @@ public class UserGroup implements Serializable {
     @JoinColumn(unique = true)
     private Calendar calendar;
 
-    @JsonIgnoreProperties(value = { "calendar", "location", "friends", "userGroups", "friendOfs" }, allowSetters = true)
+    @JsonIgnoreProperties(
+        value = { "calendar", "externalCalendarService", "location", "friends", "userGroups", "friendOfs", "events" },
+        allowSetters = true
+    )
     @OneToOne
     @JoinColumn(unique = true)
     private AppUser admin;
+
+    @OneToMany(mappedBy = "group")
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(value = { "location", "users", "calendar", "eventTag", "group" }, allowSetters = true)
+    private Set<Event> events = new HashSet<>();
 
     @ManyToMany
     @JoinTable(
@@ -53,7 +65,10 @@ public class UserGroup implements Serializable {
         inverseJoinColumns = @JoinColumn(name = "user_id")
     )
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "calendar", "location", "friends", "userGroups", "friendOfs" }, allowSetters = true)
+    @JsonIgnoreProperties(
+        value = { "calendar", "externalCalendarService", "location", "friends", "userGroups", "friendOfs", "events" },
+        allowSetters = true
+    )
     private Set<AppUser> users = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
@@ -133,6 +148,37 @@ public class UserGroup implements Serializable {
 
     public UserGroup admin(AppUser appUser) {
         this.setAdmin(appUser);
+        return this;
+    }
+
+    public Set<Event> getEvents() {
+        return this.events;
+    }
+
+    public void setEvents(Set<Event> events) {
+        if (this.events != null) {
+            this.events.forEach(i -> i.setGroup(null));
+        }
+        if (events != null) {
+            events.forEach(i -> i.setGroup(this));
+        }
+        this.events = events;
+    }
+
+    public UserGroup events(Set<Event> events) {
+        this.setEvents(events);
+        return this;
+    }
+
+    public UserGroup addEvent(Event event) {
+        this.events.add(event);
+        event.setGroup(this);
+        return this;
+    }
+
+    public UserGroup removeEvent(Event event) {
+        this.events.remove(event);
+        event.setGroup(null);
         return this;
     }
 

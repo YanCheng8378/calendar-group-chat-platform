@@ -11,6 +11,8 @@ import { AppUserService } from '../service/app-user.service';
 import { IAppUser } from '../app-user.model';
 import { ICalendar } from 'app/entities/calendar/calendar.model';
 import { CalendarService } from 'app/entities/calendar/service/calendar.service';
+import { IExternalCalendarService } from 'app/entities/external-calendar-service/external-calendar-service.model';
+import { ExternalCalendarServiceService } from 'app/entities/external-calendar-service/service/external-calendar-service.service';
 import { ILocation } from 'app/entities/location/location.model';
 import { LocationService } from 'app/entities/location/service/location.service';
 
@@ -23,6 +25,7 @@ describe('AppUser Management Update Component', () => {
   let appUserFormService: AppUserFormService;
   let appUserService: AppUserService;
   let calendarService: CalendarService;
+  let externalCalendarServiceService: ExternalCalendarServiceService;
   let locationService: LocationService;
 
   beforeEach(() => {
@@ -47,6 +50,7 @@ describe('AppUser Management Update Component', () => {
     appUserFormService = TestBed.inject(AppUserFormService);
     appUserService = TestBed.inject(AppUserService);
     calendarService = TestBed.inject(CalendarService);
+    externalCalendarServiceService = TestBed.inject(ExternalCalendarServiceService);
     locationService = TestBed.inject(LocationService);
 
     comp = fixture.componentInstance;
@@ -73,6 +77,30 @@ describe('AppUser Management Update Component', () => {
         ...additionalCalendars.map(expect.objectContaining)
       );
       expect(comp.calendarsSharedCollection).toEqual(expectedCollection);
+    });
+
+    it('Should call ExternalCalendarService query and add missing value', () => {
+      const appUser: IAppUser = { id: 456 };
+      const externalCalendarService: IExternalCalendarService = { id: 46551 };
+      appUser.externalCalendarService = externalCalendarService;
+
+      const externalCalendarServiceCollection: IExternalCalendarService[] = [{ id: 1251 }];
+      jest
+        .spyOn(externalCalendarServiceService, 'query')
+        .mockReturnValue(of(new HttpResponse({ body: externalCalendarServiceCollection })));
+      const additionalExternalCalendarServices = [externalCalendarService];
+      const expectedCollection: IExternalCalendarService[] = [...additionalExternalCalendarServices, ...externalCalendarServiceCollection];
+      jest.spyOn(externalCalendarServiceService, 'addExternalCalendarServiceToCollectionIfMissing').mockReturnValue(expectedCollection);
+
+      activatedRoute.data = of({ appUser });
+      comp.ngOnInit();
+
+      expect(externalCalendarServiceService.query).toHaveBeenCalled();
+      expect(externalCalendarServiceService.addExternalCalendarServiceToCollectionIfMissing).toHaveBeenCalledWith(
+        externalCalendarServiceCollection,
+        ...additionalExternalCalendarServices.map(expect.objectContaining)
+      );
+      expect(comp.externalCalendarServicesSharedCollection).toEqual(expectedCollection);
     });
 
     it('Should call Location query and add missing value', () => {
@@ -123,6 +151,8 @@ describe('AppUser Management Update Component', () => {
       const appUser: IAppUser = { id: 456 };
       const calendar: ICalendar = { id: 70151 };
       appUser.calendar = calendar;
+      const externalCalendarService: IExternalCalendarService = { id: 35870 };
+      appUser.externalCalendarService = externalCalendarService;
       const location: ILocation = { id: 38734 };
       appUser.location = location;
       const friend: IAppUser = { id: 26769 };
@@ -132,6 +162,7 @@ describe('AppUser Management Update Component', () => {
       comp.ngOnInit();
 
       expect(comp.calendarsSharedCollection).toContain(calendar);
+      expect(comp.externalCalendarServicesSharedCollection).toContain(externalCalendarService);
       expect(comp.locationsSharedCollection).toContain(location);
       expect(comp.appUsersSharedCollection).toContain(friend);
       expect(comp.appUser).toEqual(appUser);
@@ -214,6 +245,16 @@ describe('AppUser Management Update Component', () => {
         jest.spyOn(calendarService, 'compareCalendar');
         comp.compareCalendar(entity, entity2);
         expect(calendarService.compareCalendar).toHaveBeenCalledWith(entity, entity2);
+      });
+    });
+
+    describe('compareExternalCalendarService', () => {
+      it('Should forward to externalCalendarServiceService', () => {
+        const entity = { id: 123 };
+        const entity2 = { id: 456 };
+        jest.spyOn(externalCalendarServiceService, 'compareExternalCalendarService');
+        comp.compareExternalCalendarService(entity, entity2);
+        expect(externalCalendarServiceService.compareExternalCalendarService).toHaveBeenCalledWith(entity, entity2);
       });
     });
 

@@ -20,13 +20,13 @@ describe('Weather Form Service', () => {
         expect(formGroup.controls).toEqual(
           expect.objectContaining({
             id: expect.any(Object),
-            location: expect.any(Object),
             startTime: expect.any(Object),
             endTime: expect.any(Object),
             rainfall: expect.any(Object),
             precipitationProbability: expect.any(Object),
             weatherType: expect.any(Object),
             icon: expect.any(Object),
+            location: expect.any(Object),
           })
         );
       });
@@ -37,13 +37,13 @@ describe('Weather Form Service', () => {
         expect(formGroup.controls).toEqual(
           expect.objectContaining({
             id: expect.any(Object),
-            location: expect.any(Object),
             startTime: expect.any(Object),
             endTime: expect.any(Object),
             rainfall: expect.any(Object),
             precipitationProbability: expect.any(Object),
             weatherType: expect.any(Object),
             icon: expect.any(Object),
+            location: expect.any(Object),
           })
         );
       });

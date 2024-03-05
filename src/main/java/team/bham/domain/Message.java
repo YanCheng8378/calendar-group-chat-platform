@@ -41,7 +41,10 @@ public class Message implements Serializable {
     private MessageStatus status;
 
     @ManyToOne
-    @JsonIgnoreProperties(value = { "calendar", "location", "friends", "userGroups", "friendOfs" }, allowSetters = true)
+    @JsonIgnoreProperties(
+        value = { "calendar", "externalCalendarService", "location", "friends", "userGroups", "friendOfs", "events" },
+        allowSetters = true
+    )
     private AppUser user;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here

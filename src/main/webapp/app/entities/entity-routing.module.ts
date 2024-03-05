@@ -35,6 +35,12 @@ import { RouterModule } from '@angular/router';
         loadChildren: () => import('./weather/weather.module').then(m => m.WeatherModule),
       },
       {
+        path: 'external-calendar-service',
+        data: { pageTitle: 'ExternalCalendarServices' },
+        loadChildren: () =>
+          import('./external-calendar-service/external-calendar-service.module').then(m => m.ExternalCalendarServiceModule),
+      },
+      {
         path: 'message',
         data: { pageTitle: 'Messages' },
         loadChildren: () => import('./message/message.module').then(m => m.MessageModule),

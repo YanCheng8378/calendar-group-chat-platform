@@ -12,6 +12,8 @@ import { EventManager, EventWithContent } from 'app/core/util/event-manager.serv
 import { DataUtils, FileLoadError } from 'app/core/util/data-util.service';
 import { ICalendar } from 'app/entities/calendar/calendar.model';
 import { CalendarService } from 'app/entities/calendar/service/calendar.service';
+import { IExternalCalendarService } from 'app/entities/external-calendar-service/external-calendar-service.model';
+import { ExternalCalendarServiceService } from 'app/entities/external-calendar-service/service/external-calendar-service.service';
 import { ILocation } from 'app/entities/location/location.model';
 import { LocationService } from 'app/entities/location/service/location.service';
 import { TransportType } from 'app/entities/enumerations/transport-type.model';
@@ -26,6 +28,7 @@ export class AppUserUpdateComponent implements OnInit {
   transportTypeValues = Object.keys(TransportType);
 
   calendarsSharedCollection: ICalendar[] = [];
+  externalCalendarServicesSharedCollection: IExternalCalendarService[] = [];
   locationsSharedCollection: ILocation[] = [];
   appUsersSharedCollection: IAppUser[] = [];
 
@@ -37,12 +40,16 @@ export class AppUserUpdateComponent implements OnInit {
     protected appUserService: AppUserService,
     protected appUserFormService: AppUserFormService,
     protected calendarService: CalendarService,
+    protected externalCalendarServiceService: ExternalCalendarServiceService,
     protected locationService: LocationService,
     protected elementRef: ElementRef,
     protected activatedRoute: ActivatedRoute
   ) {}
 
   compareCalendar = (o1: ICalendar | null, o2: ICalendar | null): boolean => this.calendarService.compareCalendar(o1, o2);
+
+  compareExternalCalendarService = (o1: IExternalCalendarService | null, o2: IExternalCalendarService | null): boolean =>
+    this.externalCalendarServiceService.compareExternalCalendarService(o1, o2);
 
   compareLocation = (o1: ILocation | null, o2: ILocation | null): boolean => this.locationService.compareLocation(o1, o2);
 
@@ -125,6 +132,11 @@ export class AppUserUpdateComponent implements OnInit {
       this.calendarsSharedCollection,
       appUser.calendar
     );
+    this.externalCalendarServicesSharedCollection =
+      this.externalCalendarServiceService.addExternalCalendarServiceToCollectionIfMissing<IExternalCalendarService>(
+        this.externalCalendarServicesSharedCollection,
+        appUser.externalCalendarService
+      );
     this.locationsSharedCollection = this.locationService.addLocationToCollectionIfMissing<ILocation>(
       this.locationsSharedCollection,
       appUser.location
@@ -143,6 +155,21 @@ export class AppUserUpdateComponent implements OnInit {
         map((calendars: ICalendar[]) => this.calendarService.addCalendarToCollectionIfMissing<ICalendar>(calendars, this.appUser?.calendar))
       )
       .subscribe((calendars: ICalendar[]) => (this.calendarsSharedCollection = calendars));
+
+    this.externalCalendarServiceService
+      .query()
+      .pipe(map((res: HttpResponse<IExternalCalendarService[]>) => res.body ?? []))
+      .pipe(
+        map((externalCalendarServices: IExternalCalendarService[]) =>
+          this.externalCalendarServiceService.addExternalCalendarServiceToCollectionIfMissing<IExternalCalendarService>(
+            externalCalendarServices,
+            this.appUser?.externalCalendarService
+          )
+        )
+      )
+      .subscribe(
+        (externalCalendarServices: IExternalCalendarService[]) => (this.externalCalendarServicesSharedCollection = externalCalendarServices)
+      );
 
     this.locationService
       .query()

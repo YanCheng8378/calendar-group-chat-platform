@@ -1,6 +1,6 @@
 {
   "applications": "*",
-  "changelogDate": "20240303164445",
+  "changelogDate": "20240304175808",
   "dto": "no",
   "embedded": false,
   "entityTableName": "event_tag",

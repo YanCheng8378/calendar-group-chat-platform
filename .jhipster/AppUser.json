@@ -1,6 +1,6 @@
 {
   "applications": "*",
-  "changelogDate": "20240303164442",
+  "changelogDate": "20240304175805",
   "dto": "no",
   "embedded": false,
   "entityTableName": "app_user",
@@ -21,7 +21,7 @@
     {
       "fieldName": "transportType",
       "fieldType": "TransportType",
-      "fieldValues": "FOOT,CAR,CYCLING,TRANSIT"
+      "fieldValues": "Walk,Car,Cycling,PublicTransit"
     }
   ],
   "fluentMethods": true,
@@ -34,6 +34,12 @@
       "otherEntityName": "calendar",
       "ownerSide": true,
       "relationshipName": "calendar",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "externalCalendarService",
+      "ownerSide": true,
+      "relationshipName": "externalCalendarService",
       "relationshipType": "one-to-one"
     },
     {
@@ -60,6 +66,13 @@
       "otherEntityRelationshipName": "friend",
       "ownerSide": false,
       "relationshipName": "friendOf",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "event",
+      "otherEntityRelationshipName": "user",
+      "ownerSide": false,
+      "relationshipName": "event",
       "relationshipType": "many-to-many"
     }
   ],

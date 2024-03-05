@@ -11,10 +11,14 @@ import { EventService } from '../service/event.service';
 import { IEvent } from '../event.model';
 import { ILocation } from 'app/entities/location/location.model';
 import { LocationService } from 'app/entities/location/service/location.service';
+import { IAppUser } from 'app/entities/app-user/app-user.model';
+import { AppUserService } from 'app/entities/app-user/service/app-user.service';
 import { ICalendar } from 'app/entities/calendar/calendar.model';
 import { CalendarService } from 'app/entities/calendar/service/calendar.service';
 import { IEventTag } from 'app/entities/event-tag/event-tag.model';
 import { EventTagService } from 'app/entities/event-tag/service/event-tag.service';
+import { IUserGroup } from 'app/entities/user-group/user-group.model';
+import { UserGroupService } from 'app/entities/user-group/service/user-group.service';
 
 import { EventUpdateComponent } from './event-update.component';
 
@@ -25,8 +29,10 @@ describe('Event Management Update Component', () => {
   let eventFormService: EventFormService;
   let eventService: EventService;
   let locationService: LocationService;
+  let appUserService: AppUserService;
   let calendarService: CalendarService;
   let eventTagService: EventTagService;
+  let userGroupService: UserGroupService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -50,8 +56,10 @@ describe('Event Management Update Component', () => {
     eventFormService = TestBed.inject(EventFormService);
     eventService = TestBed.inject(EventService);
     locationService = TestBed.inject(LocationService);
+    appUserService = TestBed.inject(AppUserService);
     calendarService = TestBed.inject(CalendarService);
     eventTagService = TestBed.inject(EventTagService);
+    userGroupService = TestBed.inject(UserGroupService);
 
     comp = fixture.componentInstance;
   });
@@ -77,6 +85,28 @@ describe('Event Management Update Component', () => {
         ...additionalLocations.map(expect.objectContaining)
       );
       expect(comp.locationsSharedCollection).toEqual(expectedCollection);
+    });
+
+    it('Should call AppUser query and add missing value', () => {
+      const event: IEvent = { id: 456 };
+      const users: IAppUser[] = [{ id: 74968 }];
+      event.users = users;
+
+      const appUserCollection: IAppUser[] = [{ id: 24172 }];
+      jest.spyOn(appUserService, 'query').mockReturnValue(of(new HttpResponse({ body: appUserCollection })));
+      const additionalAppUsers = [...users];
+      const expectedCollection: IAppUser[] = [...additionalAppUsers, ...appUserCollection];
+      jest.spyOn(appUserService, 'addAppUserToCollectionIfMissing').mockReturnValue(expectedCollection);
+
+      activatedRoute.data = of({ event });
+      comp.ngOnInit();
+
+      expect(appUserService.query).toHaveBeenCalled();
+      expect(appUserService.addAppUserToCollectionIfMissing).toHaveBeenCalledWith(
+        appUserCollection,
+        ...additionalAppUsers.map(expect.objectContaining)
+      );
+      expect(comp.appUsersSharedCollection).toEqual(expectedCollection);
     });
 
     it('Should call Calendar query and add missing value', () => {
@@ -123,21 +153,49 @@ describe('Event Management Update Component', () => {
       expect(comp.eventTagsSharedCollection).toEqual(expectedCollection);
     });
 
+    it('Should call UserGroup query and add missing value', () => {
+      const event: IEvent = { id: 456 };
+      const group: IUserGroup = { id: 68153 };
+      event.group = group;
+
+      const userGroupCollection: IUserGroup[] = [{ id: 89565 }];
+      jest.spyOn(userGroupService, 'query').mockReturnValue(of(new HttpResponse({ body: userGroupCollection })));
+      const additionalUserGroups = [group];
+      const expectedCollection: IUserGroup[] = [...additionalUserGroups, ...userGroupCollection];
+      jest.spyOn(userGroupService, 'addUserGroupToCollectionIfMissing').mockReturnValue(expectedCollection);
+
+      activatedRoute.data = of({ event });
+      comp.ngOnInit();
+
+      expect(userGroupService.query).toHaveBeenCalled();
+      expect(userGroupService.addUserGroupToCollectionIfMissing).toHaveBeenCalledWith(
+        userGroupCollection,
+        ...additionalUserGroups.map(expect.objectContaining)
+      );
+      expect(comp.userGroupsSharedCollection).toEqual(expectedCollection);
+    });
+
     it('Should update editForm', () => {
       const event: IEvent = { id: 456 };
       const location: ILocation = { id: 66855 };
       event.location = location;
+      const user: IAppUser = { id: 27729 };
+      event.users = [user];
       const calendar: ICalendar = { id: 49988 };
       event.calendar = calendar;
       const eventTag: IEventTag = { id: 90843 };
       event.eventTag = eventTag;
+      const group: IUserGroup = { id: 97618 };
+      event.group = group;
 
       activatedRoute.data = of({ event });
       comp.ngOnInit();
 
       expect(comp.locationsSharedCollection).toContain(location);
+      expect(comp.appUsersSharedCollection).toContain(user);
       expect(comp.calendarsSharedCollection).toContain(calendar);
       expect(comp.eventTagsSharedCollection).toContain(eventTag);
+      expect(comp.userGroupsSharedCollection).toContain(group);
       expect(comp.event).toEqual(event);
     });
   });
@@ -221,6 +279,16 @@ describe('Event Management Update Component', () => {
       });
     });
 
+    describe('compareAppUser', () => {
+      it('Should forward to appUserService', () => {
+        const entity = { id: 123 };
+        const entity2 = { id: 456 };
+        jest.spyOn(appUserService, 'compareAppUser');
+        comp.compareAppUser(entity, entity2);
+        expect(appUserService.compareAppUser).toHaveBeenCalledWith(entity, entity2);
+      });
+    });
+
     describe('compareCalendar', () => {
       it('Should forward to calendarService', () => {
         const entity = { id: 123 };
@@ -238,6 +306,16 @@ describe('Event Management Update Component', () => {
         jest.spyOn(eventTagService, 'compareEventTag');
         comp.compareEventTag(entity, entity2);
         expect(eventTagService.compareEventTag).toHaveBeenCalledWith(entity, entity2);
+      });
+    });
+
+    describe('compareUserGroup', () => {
+      it('Should forward to userGroupService', () => {
+        const entity = { id: 123 };
+        const entity2 = { id: 456 };
+        jest.spyOn(userGroupService, 'compareUserGroup');
+        comp.compareUserGroup(entity, entity2);
+        expect(userGroupService.compareUserGroup).toHaveBeenCalledWith(entity, entity2);
       });
     });
   });

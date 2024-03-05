@@ -1,0 +1,53 @@
+<div class="connect-container">
+  <div id="google-login" class="button-wrapper">
+    <button class="round-button">Google Login</button>
+  </div>
+  <div id="outlook-login" class="button-wrapper">
+    <button class="round-button">Outlook Login</button>
+  </div>
+  <div id="apple-login" class="button-wrapper">
+    <button class="round-button">Apple iCloud Login</button>
+  </div>
+  <div id="import-ics" class="button-wrapper">
+    <button class="round-button" (click)="showImport('ics')">Import .ics file</button>
+  </div>
+  <div id="import-link" class="button-wrapper">
+    <button class="round-button" (click)="showImport('link')">Import using Shareable Link</button>
+  </div>
+  <div id="import-image" class="button-wrapper">
+    <button class="round-button" (click)="showImport('image')">Import using Image Recognition</button>
+  </div>
+</div>
+
+<div id="import-ics-container" class="import-options">
+  <div class="file-upload" id="file-upload">
+    <p>Drag and drop your .ics file here</p>
+    <p>or</p>
+    <input type="file" id="ics-file" accept=".ics" />
+  </div>
+  <div class="import-container-buttons">
+    <button class="round-button cancel-button" (click)="cancelImport()">Cancel</button>
+    <button class="round-button import-button" onclick="selectEventsManually()">Select Events Manually</button>
+    <button class="round-button import-button" onclick="importAll()">Import All</button>
+  </div>
+</div>
+
+<div id="import-link-container" class="import-options">
+  <input type="text" placeholder="Paste Shareable Link" />
+  <div class="import-container-buttons">
+    <button class="round-button cancel-button" (click)="cancelImport()">Cancel</button>
+    <button class="round-button import-button" onclick="importLink()">Import</button>
+  </div>
+</div>
+
+<div id="import-image-container" class="import-options">
+  <div class="file-upload" id="image-upload">
+    <p>Drag and drop an image containing events here</p>
+    <p>or</p>
+    <input type="file" id="image-file" accept="image/*" />
+  </div>
+  <div class="import-container-buttons">
+    <button class="round-button cancel-button" (click)="cancelImport()">Cancel</button>
+    <button class="round-button import-button" onclick="recognizeEvents()">Recognize Events</button>
+  </div>
+</div>

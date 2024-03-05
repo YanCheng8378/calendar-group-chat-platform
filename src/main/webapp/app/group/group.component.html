@@ -2,18 +2,55 @@
   <div class="container text-center">
     <div class="header-content d-flex justify-content-between">
       <p class="textFont0 bold">Group 17</p>
-      <button class="btn icon-button">
+      <button class="btn icon-button" (click)="toggleChatBox()">
         <fa-icon icon="comments"></fa-icon>
         <div class="icon-label">Chat</div>
       </button>
-      <button class="btn icon-button">
+      <button class="btn icon-button" (click)="toggleMemberListModal()">
         <fa-icon icon="id-card"></fa-icon>
         <div class="icon-label">MemberList</div>
       </button>
-      <button class="btn icon-button">
+      <button class="btn icon-button" (click)="toggleExitModal()">
         <fa-icon icon="sign-out-alt"></fa-icon>
         <div class="icon-label">Exits</div>
       </button>
+      <app-chat-box *ngIf="showChatBox"></app-chat-box>
+    </div>
+  </div>
+</div>
+
+<!-- MemberList Modal -->
+<div id="memberListModal" class="modal" [ngClass]="{ show: showModal }">
+  <!-- Modal content -->
+  <div class="modal-content">
+    <!-- Modal header -->
+    <div class="modal-header">
+      <h2>Member List</h2>
+      <!-- Here is the "Member List" text -->
+      <span class="close" (click)="toggleMemberListModal()">&times;</span>
+    </div>
+    <p>Some text in the MemberList Modal..</p>
+  </div>
+</div>
+
+<!--遮罩层-->
+<div class="modal-backdrop" [class.show]="showModal || showExitModal"></div>
+
+<!-- Exits Modal -->
+<div id="exitModal" class="modal" [ngClass]="{ show: showExitModal }">
+  <!-- Modal content -->
+  <div class="modal-content">
+    <!-- Modal header -->
+    <div class="modal-header">
+      <h2>Confirm Exit</h2>
+      <!-- Exit modal header text -->
+      <span class="close" (click)="toggleExitModal()">&times;</span>
+    </div>
+    <p>Are you sure you want to exit?</p>
+    <!-- Modal footer with actions -->
+    <div class="modal-footer">
+      <button type="button" class="button-rounded" (click)="toggleExitModal()">Cancel</button>
+      <button type="button" class="button-rounded" (click)="confirmExit()">Confirm</button>
     </div>
   </div>
 </div>

@@ -48,6 +48,10 @@ public class AppUser implements Serializable {
     @JoinColumn(unique = true)
     private Calendar calendar;
 
+    @OneToOne
+    @JoinColumn(unique = true)
+    private ExternalCalendarService externalCalendarService;
+
     @ManyToOne
     private Location location;
 
@@ -58,18 +62,29 @@ public class AppUser implements Serializable {
         inverseJoinColumns = @JoinColumn(name = "friend_id")
     )
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "calendar", "location", "friends", "userGroups", "friendOfs" }, allowSetters = true)
+    @JsonIgnoreProperties(
+        value = { "calendar", "externalCalendarService", "location", "friends", "userGroups", "friendOfs", "events" },
+        allowSetters = true
+    )
     private Set<AppUser> friends = new HashSet<>();
 
     @ManyToMany(mappedBy = "users")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "calendar", "admin", "users" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "calendar", "admin", "events", "users" }, allowSetters = true)
     private Set<UserGroup> userGroups = new HashSet<>();
 
     @ManyToMany(mappedBy = "friends")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "calendar", "location", "friends", "userGroups", "friendOfs" }, allowSetters = true)
+    @JsonIgnoreProperties(
+        value = { "calendar", "externalCalendarService", "location", "friends", "userGroups", "friendOfs", "events" },
+        allowSetters = true
+    )
     private Set<AppUser> friendOfs = new HashSet<>();
+
+    @ManyToMany(mappedBy = "users")
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(value = { "location", "users", "calendar", "eventTag", "group" }, allowSetters = true)
+    private Set<Event> events = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -161,6 +176,19 @@ public class AppUser implements Serializable {
 
     public AppUser calendar(Calendar calendar) {
         this.setCalendar(calendar);
+        return this;
+    }
+
+    public ExternalCalendarService getExternalCalendarService() {
+        return this.externalCalendarService;
+    }
+
+    public void setExternalCalendarService(ExternalCalendarService externalCalendarService) {
+        this.externalCalendarService = externalCalendarService;
+    }
+
+    public AppUser externalCalendarService(ExternalCalendarService externalCalendarService) {
+        this.setExternalCalendarService(externalCalendarService);
         return this;
     }
 
@@ -261,6 +289,37 @@ public class AppUser implements Serializable {
     public AppUser removeFriendOf(AppUser appUser) {
         this.friendOfs.remove(appUser);
         appUser.getFriends().remove(this);
+        return this;
+    }
+
+    public Set<Event> getEvents() {
+        return this.events;
+    }
+
+    public void setEvents(Set<Event> events) {
+        if (this.events != null) {
+            this.events.forEach(i -> i.removeUser(this));
+        }
+        if (events != null) {
+            events.forEach(i -> i.addUser(this));
+        }
+        this.events = events;
+    }
+
+    public AppUser events(Set<Event> events) {
+        this.setEvents(events);
+        return this;
+    }
+
+    public AppUser addEvent(Event event) {
+        this.events.add(event);
+        event.getUsers().add(this);
+        return this;
+    }
+
+    public AppUser removeEvent(Event event) {
+        this.events.remove(event);
+        event.getUsers().remove(this);
         return this;
     }
 

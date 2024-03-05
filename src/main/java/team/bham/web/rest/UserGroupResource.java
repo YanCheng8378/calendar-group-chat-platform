@@ -5,6 +5,8 @@ import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -46,7 +48,7 @@ public class UserGroupResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("/user-groups")
-    public ResponseEntity<UserGroup> createUserGroup(@RequestBody UserGroup userGroup) throws URISyntaxException {
+    public ResponseEntity<UserGroup> createUserGroup(@Valid @RequestBody UserGroup userGroup) throws URISyntaxException {
         log.debug("REST request to save UserGroup : {}", userGroup);
         if (userGroup.getId() != null) {
             throw new BadRequestAlertException("A new userGroup cannot already have an ID", ENTITY_NAME, "idexists");
@@ -71,7 +73,7 @@ public class UserGroupResource {
     @PutMapping("/user-groups/{id}")
     public ResponseEntity<UserGroup> updateUserGroup(
         @PathVariable(value = "id", required = false) final Long id,
-        @RequestBody UserGroup userGroup
+        @Valid @RequestBody UserGroup userGroup
     ) throws URISyntaxException {
         log.debug("REST request to update UserGroup : {}, {}", id, userGroup);
         if (userGroup.getId() == null) {
@@ -106,7 +108,7 @@ public class UserGroupResource {
     @PatchMapping(value = "/user-groups/{id}", consumes = { "application/json", "application/merge-patch+json" })
     public ResponseEntity<UserGroup> partialUpdateUserGroup(
         @PathVariable(value = "id", required = false) final Long id,
-        @RequestBody UserGroup userGroup
+        @NotNull @RequestBody UserGroup userGroup
     ) throws URISyntaxException {
         log.debug("REST request to partial update UserGroup partially : {}, {}", id, userGroup);
         if (userGroup.getId() == null) {

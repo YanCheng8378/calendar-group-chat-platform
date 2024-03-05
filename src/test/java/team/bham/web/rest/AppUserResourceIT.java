@@ -51,8 +51,8 @@ class AppUserResourceIT {
     private static final String DEFAULT_ICON_CONTENT_TYPE = "image/jpg";
     private static final String UPDATED_ICON_CONTENT_TYPE = "image/png";
 
-    private static final TransportType DEFAULT_TRANSPORT_TYPE = TransportType.FOOT;
-    private static final TransportType UPDATED_TRANSPORT_TYPE = TransportType.CAR;
+    private static final TransportType DEFAULT_TRANSPORT_TYPE = TransportType.Walk;
+    private static final TransportType UPDATED_TRANSPORT_TYPE = TransportType.Car;
 
     private static final String ENTITY_API_URL = "/api/app-users";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";

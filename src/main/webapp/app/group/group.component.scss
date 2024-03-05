@@ -8,10 +8,9 @@
 }
 
 .fixed-top {
-  position: fixed;
   top: 70px;
   width: 100%;
-  z-index: 1000;
+  /* z-index: 1000; */
   background-color: white;
 }
 
@@ -32,4 +31,102 @@
     // 为相邻的按钮添加左边距，保持视觉上的间隔
     margin-left: 10px;
   }
+}
+
+.modal {
+  display: none; /* 默认隐藏 */
+  position: fixed;
+  z-index: 1050;
+  left: 50%; /* 水平居中 */
+  top: 50%; /* 垂直居中 */
+  transform: translate(-50%, -50%); /* 使用transform进行精确居中 */
+  width: 30%; /* 宽度为视口宽度的30% */
+  height: auto; /* 高度根据内容自动调整 */
+  overflow: auto; /* 如果内容超出窗口大小则显示滚动条 */
+  background-color: white;
+}
+
+.show {
+  display: block; /* 显示模态窗口 */
+}
+
+/*HEADER 居中*/
+.modal-header {
+  display: flex; /* 将 modal-header 设置为弹性容器 */
+  justify-content: center; /* 水平居中所有子元素 */
+  align-items: center; /* 如果需要垂直居中，也可以设置此属性 */
+  text-align: center; /* 如果子元素是块级元素，确保文本居中 */
+  padding: 10px;
+  margin: 0;
+}
+
+.modal-content {
+  position: relative; /* 确保模态内容是相对定位的，这样子元素可以相对于它进行绝对定位 */
+  background-color: #fefefe;
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  text-align: center; // 新增，将文本居中
+}
+
+.modal-footer {
+  border-top: 0; // 新增，如果有上边框线也去除
+  padding-top: 10px;
+  margin-top: 0; // 新增，去除顶部边距
+  display: flex;
+  justify-content: center; // 新增，使按钮居中
+}
+
+.close {
+  position: absolute; /* 绝对定位 */
+  top: 0; // 置于顶部
+  right: 0; // 置于右侧
+  color: #aaa;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  border: 1px solid black; // 添加边框
+}
+
+.button-rounded {
+  padding: 10px 15px; // 按钮内边距
+  font-size: 16px; // 字体大小
+  text-align: center; // 文本居中
+  cursor: pointer; // 鼠标悬停时的指针形状
+  outline: none; // 移除焦点时的边框
+  color: black; // 文本颜色
+  background-color: white; // 按钮背景颜色
+  border: 1px solid black; // 移除边框
+  border-radius: 20px; // 边框半径，创建圆角效果
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); // 添加阴影效果
+  transition: background-color 0.3s, box-shadow 0.3s; // 过渡效果，使悬停和焦点效果更平滑
+
+  &:hover,
+  &:focus {
+    background-color: grey; // 按钮悬停或焦点时的背景颜色
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); // 按钮悬停或焦点时的阴影效果
+  }
+}
+
+/*遮罩层*/
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0);
+  z-index: 1040; // 确保它在模态内容之下，但在其他内容之上
+}
+
+.modal-backdrop.show {
+  display: block;
 }

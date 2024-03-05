@@ -24,9 +24,6 @@ public class Weather implements Serializable {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "location")
-    private String location;
-
     @Column(name = "start_time")
     private Instant startTime;
 
@@ -50,6 +47,9 @@ public class Weather implements Serializable {
     @Column(name = "icon_content_type")
     private String iconContentType;
 
+    @ManyToOne
+    private Location location;
+
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
     public Long getId() {
@@ -63,19 +63,6 @@ public class Weather implements Serializable {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public String getLocation() {
-        return this.location;
-    }
-
-    public Weather location(String location) {
-        this.setLocation(location);
-        return this;
-    }
-
-    public void setLocation(String location) {
-        this.location = location;
     }
 
     public Instant getStartTime() {
@@ -169,6 +156,19 @@ public class Weather implements Serializable {
         this.iconContentType = iconContentType;
     }
 
+    public Location getLocation() {
+        return this.location;
+    }
+
+    public void setLocation(Location location) {
+        this.location = location;
+    }
+
+    public Weather location(Location location) {
+        this.setLocation(location);
+        return this;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override
@@ -193,7 +193,6 @@ public class Weather implements Serializable {
     public String toString() {
         return "Weather{" +
             "id=" + getId() +
-            ", location='" + getLocation() + "'" +
             ", startTime='" + getStartTime() + "'" +
             ", endTime='" + getEndTime() + "'" +
             ", rainfall=" + getRainfall() +

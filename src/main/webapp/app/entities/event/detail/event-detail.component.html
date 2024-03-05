@@ -22,10 +22,6 @@
         <dd>
           <span>{{ event.description }}</span>
         </dd>
-        <dt><span>Voting</span></dt>
-        <dd>
-          <span>{{ event.voting }}</span>
-        </dd>
         <dt><span>Start Time</span></dt>
         <dd>
           <span>{{ event.startTime | formatMediumDatetime }}</span>
@@ -34,11 +30,30 @@
         <dd>
           <span>{{ event.endTime | formatMediumDatetime }}</span>
         </dd>
+        <dt><span>Voting</span></dt>
+        <dd>
+          <span>{{ event.voting }}</span>
+        </dd>
+        <dt><span>Import Source</span></dt>
+        <dd>
+          <span>{{ event.importSource }}</span>
+        </dd>
+        <dt><span>Import Url</span></dt>
+        <dd>
+          <span>{{ event.importUrl }}</span>
+        </dd>
         <dt><span>Location</span></dt>
         <dd>
           <div *ngIf="event.location">
             <a [routerLink]="['/location', event.location.id, 'view']">{{ event.location.id }}</a>
           </div>
+        </dd>
+        <dt><span>User</span></dt>
+        <dd>
+          <span *ngFor="let user of event.users; let last = last">
+            <a [routerLink]="['/app-user', user.id, 'view']">{{ user.id }}</a
+            >{{ last ? '' : ', ' }}
+          </span>
         </dd>
         <dt><span>Calendar</span></dt>
         <dd>
@@ -50,6 +65,12 @@
         <dd>
           <div *ngIf="event.eventTag">
             <a [routerLink]="['/event-tag', event.eventTag.id, 'view']">{{ event.eventTag.id }}</a>
+          </div>
+        </dd>
+        <dt><span>Group</span></dt>
+        <dd>
+          <div *ngIf="event.group">
+            <a [routerLink]="['/user-group', event.group.id, 'view']">{{ event.group.id }}</a>
           </div>
         </dd>
       </dl>

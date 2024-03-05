@@ -1,14 +1,10 @@
 {
   "applications": "*",
-  "changelogDate": "20240303164447",
+  "changelogDate": "20240304175810",
   "dto": "no",
   "embedded": false,
   "entityTableName": "weather",
   "fields": [
-    {
-      "fieldName": "location",
-      "fieldType": "String"
-    },
     {
       "fieldName": "startTime",
       "fieldType": "Instant"
@@ -28,7 +24,7 @@
     {
       "fieldName": "weatherType",
       "fieldType": "WeatherType",
-      "fieldValues": "LightRain,ModerateRain,HeavyRain"
+      "fieldValues": "Sunny,Cloudy,MostlyCloudy,Windy,LightRain,ModerateRain,HeavyRain"
     },
     {
       "fieldName": "icon",
@@ -41,6 +37,12 @@
   "name": "Weather",
   "pagination": "no",
   "readOnly": false,
-  "relationships": [],
+  "relationships": [
+    {
+      "otherEntityName": "location",
+      "relationshipName": "location",
+      "relationshipType": "many-to-one"
+    }
+  ],
   "service": "no"
 }

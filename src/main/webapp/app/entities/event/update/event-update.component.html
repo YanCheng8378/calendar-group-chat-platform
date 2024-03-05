@@ -29,11 +29,6 @@
         </div>
 
         <div class="row mb-3">
-          <label class="form-label" for="field_voting">Voting</label>
-          <input type="text" class="form-control" name="voting" id="field_voting" data-cy="voting" formControlName="voting" />
-        </div>
-
-        <div class="row mb-3">
           <label class="form-label" for="field_startTime">Start Time</label>
           <div class="d-flex">
             <input
@@ -64,6 +59,24 @@
         </div>
 
         <div class="row mb-3">
+          <label class="form-label" for="field_voting">Voting</label>
+          <input type="text" class="form-control" name="voting" id="field_voting" data-cy="voting" formControlName="voting" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_importSource">Import Source</label>
+          <select class="form-control" name="importSource" formControlName="importSource" id="field_importSource" data-cy="importSource">
+            <option [ngValue]="null"></option>
+            <option *ngFor="let sourceType of sourceTypeValues" [value]="sourceType">sourceType</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_importUrl">Import Url</label>
+          <input type="text" class="form-control" name="importUrl" id="field_importUrl" data-cy="importUrl" formControlName="importUrl" />
+        </div>
+
+        <div class="row mb-3">
           <label class="form-label" for="field_location">Location</label>
           <select
             class="form-control"
@@ -75,6 +88,21 @@
           >
             <option [ngValue]="null"></option>
             <option [ngValue]="locationOption" *ngFor="let locationOption of locationsSharedCollection">{{ locationOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label for="field_users">User</label>
+          <select
+            class="form-control"
+            id="field_users"
+            data-cy="user"
+            multiple
+            name="users"
+            formControlName="users"
+            [compareWith]="compareAppUser"
+          >
+            <option [ngValue]="appUserOption" *ngFor="let appUserOption of appUsersSharedCollection">{{ appUserOption.id }}</option>
           </select>
         </div>
 
@@ -105,6 +133,21 @@
           >
             <option [ngValue]="null"></option>
             <option [ngValue]="eventTagOption" *ngFor="let eventTagOption of eventTagsSharedCollection">{{ eventTagOption.id }}</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_group">Group</label>
+          <select
+            class="form-control"
+            id="field_group"
+            data-cy="group"
+            name="group"
+            formControlName="group"
+            [compareWith]="compareUserGroup"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userGroupOption" *ngFor="let userGroupOption of userGroupsSharedCollection">{{ userGroupOption.id }}</option>
           </select>
         </div>
       </div>

@@ -1,0 +1,116 @@
+<div>
+  <h2 id="page-heading" data-cy="ExternalCalendarServiceHeading">
+    <span>External Calendar Services</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-external-calendar-service"
+        [routerLink]="['/external-calendar-service/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Create a new External Calendar Service </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="externalCalendarServices?.length === 0">
+    <span>No External Calendar Services found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="externalCalendarServices && externalCalendarServices.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span>ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="serviceType">
+            <div class="d-flex">
+              <span>Service Type</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="clientId">
+            <div class="d-flex">
+              <span>Client Id</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="clientSecret">
+            <div class="d-flex">
+              <span>Client Secret</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="refreshToken">
+            <div class="d-flex">
+              <span>Refresh Token</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="accessToken">
+            <div class="d-flex">
+              <span>Access Token</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let externalCalendarService of externalCalendarServices; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/external-calendar-service', externalCalendarService.id, 'view']">{{ externalCalendarService.id }}</a>
+          </td>
+          <td>{{ externalCalendarService.serviceType }}</td>
+          <td>{{ externalCalendarService.clientId }}</td>
+          <td>{{ externalCalendarService.clientSecret }}</td>
+          <td>{{ externalCalendarService.refreshToken }}</td>
+          <td>{{ externalCalendarService.accessToken }}</td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/external-calendar-service', externalCalendarService.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/external-calendar-service', externalCalendarService.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(externalCalendarService)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

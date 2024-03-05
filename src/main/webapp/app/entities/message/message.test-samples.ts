@@ -12,7 +12,7 @@ export const sampleWithRequiredData: IMessage = {
 export const sampleWithPartialData: IMessage = {
   id: 14556,
   content: 'Global Louisiana',
-  timestamp: dayjs('2024-03-03T02:57'),
+  timestamp: dayjs('2024-03-04T04:10'),
   status: MessageStatus['SENT'],
 };
 
@@ -20,7 +20,7 @@ export const sampleWithFullData: IMessage = {
   id: 42830,
   messageId: 35426,
   content: 'Front-line',
-  timestamp: dayjs('2024-03-03T07:55'),
+  timestamp: dayjs('2024-03-04T09:08'),
   status: MessageStatus['READ'],
 };
 

@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="externalCalendarService">
+      <h2 data-cy="externalCalendarServiceDetailsHeading"><span>External Calendar Service</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>ID</span></dt>
+        <dd>
+          <span>{{ externalCalendarService.id }}</span>
+        </dd>
+        <dt><span>Service Type</span></dt>
+        <dd>
+          <span>{{ externalCalendarService.serviceType }}</span>
+        </dd>
+        <dt><span>Client Id</span></dt>
+        <dd>
+          <span>{{ externalCalendarService.clientId }}</span>
+        </dd>
+        <dt><span>Client Secret</span></dt>
+        <dd>
+          <span>{{ externalCalendarService.clientSecret }}</span>
+        </dd>
+        <dt><span>Refresh Token</span></dt>
+        <dd>
+          <span>{{ externalCalendarService.refreshToken }}</span>
+        </dd>
+        <dt><span>Access Token</span></dt>
+        <dd>
+          <span>{{ externalCalendarService.accessToken }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/external-calendar-service', externalCalendarService.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

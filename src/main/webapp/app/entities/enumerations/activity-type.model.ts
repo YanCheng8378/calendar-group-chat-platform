@@ -1,7 +1,13 @@
 export enum ActivityType {
-  Sports = 'Sports',
+  Sport = 'Sport',
 
-  Learning = 'Learning',
+  Music = 'Music',
 
-  Meeting = 'Meeting',
+  Movie = 'Movie',
+
+  Travel = 'Travel',
+
+  Study = 'Study',
+
+  Meet = 'Meet',
 }

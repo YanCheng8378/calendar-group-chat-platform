@@ -3,9 +3,12 @@ package team.bham.domain;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.HashSet;
+import java.util.Set;
 import javax.persistence.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import team.bham.domain.enumeration.SourceType;
 
 /**
  * A Event.
@@ -30,17 +33,33 @@ public class Event implements Serializable {
     @Column(name = "description")
     private String description;
 
-    @Column(name = "voting")
-    private String voting;
-
     @Column(name = "start_time")
     private Instant startTime;
 
     @Column(name = "end_time")
     private Instant endTime;
 
+    @Column(name = "voting")
+    private String voting;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "import_source")
+    private SourceType importSource;
+
+    @Column(name = "import_url")
+    private String importUrl;
+
     @ManyToOne
     private Location location;
+
+    @ManyToMany
+    @JoinTable(name = "rel_event__user", joinColumns = @JoinColumn(name = "event_id"), inverseJoinColumns = @JoinColumn(name = "user_id"))
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(
+        value = { "calendar", "externalCalendarService", "location", "friends", "userGroups", "friendOfs", "events" },
+        allowSetters = true
+    )
+    private Set<AppUser> users = new HashSet<>();
 
     @ManyToOne
     @JsonIgnoreProperties(value = { "events", "eventTags" }, allowSetters = true)
@@ -49,6 +68,10 @@ public class Event implements Serializable {
     @ManyToOne
     @JsonIgnoreProperties(value = { "events", "calendar" }, allowSetters = true)
     private EventTag eventTag;
+
+    @ManyToOne
+    @JsonIgnoreProperties(value = { "calendar", "admin", "events", "users" }, allowSetters = true)
+    private UserGroup group;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -91,19 +114,6 @@ public class Event implements Serializable {
         this.description = description;
     }
 
-    public String getVoting() {
-        return this.voting;
-    }
-
-    public Event voting(String voting) {
-        this.setVoting(voting);
-        return this;
-    }
-
-    public void setVoting(String voting) {
-        this.voting = voting;
-    }
-
     public Instant getStartTime() {
         return this.startTime;
     }
@@ -130,6 +140,45 @@ public class Event implements Serializable {
         this.endTime = endTime;
     }
 
+    public String getVoting() {
+        return this.voting;
+    }
+
+    public Event voting(String voting) {
+        this.setVoting(voting);
+        return this;
+    }
+
+    public void setVoting(String voting) {
+        this.voting = voting;
+    }
+
+    public SourceType getImportSource() {
+        return this.importSource;
+    }
+
+    public Event importSource(SourceType importSource) {
+        this.setImportSource(importSource);
+        return this;
+    }
+
+    public void setImportSource(SourceType importSource) {
+        this.importSource = importSource;
+    }
+
+    public String getImportUrl() {
+        return this.importUrl;
+    }
+
+    public Event importUrl(String importUrl) {
+        this.setImportUrl(importUrl);
+        return this;
+    }
+
+    public void setImportUrl(String importUrl) {
+        this.importUrl = importUrl;
+    }
+
     public Location getLocation() {
         return this.location;
     }
@@ -140,6 +189,31 @@ public class Event implements Serializable {
 
     public Event location(Location location) {
         this.setLocation(location);
+        return this;
+    }
+
+    public Set<AppUser> getUsers() {
+        return this.users;
+    }
+
+    public void setUsers(Set<AppUser> appUsers) {
+        this.users = appUsers;
+    }
+
+    public Event users(Set<AppUser> appUsers) {
+        this.setUsers(appUsers);
+        return this;
+    }
+
+    public Event addUser(AppUser appUser) {
+        this.users.add(appUser);
+        appUser.getEvents().add(this);
+        return this;
+    }
+
+    public Event removeUser(AppUser appUser) {
+        this.users.remove(appUser);
+        appUser.getEvents().remove(this);
         return this;
     }
 
@@ -169,6 +243,19 @@ public class Event implements Serializable {
         return this;
     }
 
+    public UserGroup getGroup() {
+        return this.group;
+    }
+
+    public void setGroup(UserGroup userGroup) {
+        this.group = userGroup;
+    }
+
+    public Event group(UserGroup userGroup) {
+        this.setGroup(userGroup);
+        return this;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override
@@ -195,9 +282,11 @@ public class Event implements Serializable {
             "id=" + getId() +
             ", name='" + getName() + "'" +
             ", description='" + getDescription() + "'" +
-            ", voting='" + getVoting() + "'" +
             ", startTime='" + getStartTime() + "'" +
             ", endTime='" + getEndTime() + "'" +
+            ", voting='" + getVoting() + "'" +
+            ", importSource='" + getImportSource() + "'" +
+            ", importUrl='" + getImportUrl() + "'" +
             "}";
     }
 }

@@ -50,12 +50,6 @@
               <fa-icon class="p-1" icon="sort"></fa-icon>
             </div>
           </th>
-          <th scope="col" jhiSortBy="voting">
-            <div class="d-flex">
-              <span>Voting</span>
-              <fa-icon class="p-1" icon="sort"></fa-icon>
-            </div>
-          </th>
           <th scope="col" jhiSortBy="startTime">
             <div class="d-flex">
               <span>Start Time</span>
@@ -68,9 +62,33 @@
               <fa-icon class="p-1" icon="sort"></fa-icon>
             </div>
           </th>
+          <th scope="col" jhiSortBy="voting">
+            <div class="d-flex">
+              <span>Voting</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="importSource">
+            <div class="d-flex">
+              <span>Import Source</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="importUrl">
+            <div class="d-flex">
+              <span>Import Url</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
           <th scope="col" jhiSortBy="location.id">
             <div class="d-flex">
               <span>Location</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="user.id">
+            <div class="d-flex">
+              <span>User</span>
               <fa-icon class="p-1" icon="sort"></fa-icon>
             </div>
           </th>
@@ -86,6 +104,12 @@
               <fa-icon class="p-1" icon="sort"></fa-icon>
             </div>
           </th>
+          <th scope="col" jhiSortBy="group.id">
+            <div class="d-flex">
+              <span>Group</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
           <th scope="col"></th>
         </tr>
       </thead>
@@ -96,13 +120,21 @@
           </td>
           <td>{{ event.name }}</td>
           <td>{{ event.description }}</td>
-          <td>{{ event.voting }}</td>
           <td>{{ event.startTime | formatMediumDatetime }}</td>
           <td>{{ event.endTime | formatMediumDatetime }}</td>
+          <td>{{ event.voting }}</td>
+          <td>{{ event.importSource }}</td>
+          <td>{{ event.importUrl }}</td>
           <td>
             <div *ngIf="event.location">
               <a [routerLink]="['/location', event.location.id, 'view']">{{ event.location.id }}</a>
             </div>
+          </td>
+          <td>
+            <span *ngFor="let user of event.users; let last = last">
+              <a class="form-control-static" [routerLink]="['/app-user', user.id, 'view']">{{ user.id }}</a
+              >{{ last ? '' : ', ' }}
+            </span>
           </td>
           <td>
             <div *ngIf="event.calendar">
@@ -112,6 +144,11 @@
           <td>
             <div *ngIf="event.eventTag">
               <a [routerLink]="['/event-tag', event.eventTag.id, 'view']">{{ event.eventTag.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="event.group">
+              <a [routerLink]="['/user-group', event.group.id, 'view']">{{ event.group.id }}</a>
             </div>
           </td>
           <td class="text-end">

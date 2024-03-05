@@ -43,8 +43,12 @@ export class UserGroupFormService {
           validators: [Validators.required],
         }
       ),
-      name: new FormControl(userGroupRawValue.name),
-      description: new FormControl(userGroupRawValue.description),
+      name: new FormControl(userGroupRawValue.name, {
+        validators: [Validators.required, Validators.minLength(1), Validators.maxLength(80)],
+      }),
+      description: new FormControl(userGroupRawValue.description, {
+        validators: [Validators.maxLength(500)],
+      }),
       activityType: new FormControl(userGroupRawValue.activityType),
       calendar: new FormControl(userGroupRawValue.calendar),
       admin: new FormControl(userGroupRawValue.admin),

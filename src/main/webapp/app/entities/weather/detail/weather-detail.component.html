@@ -14,10 +14,6 @@
         <dd>
           <span>{{ weather.id }}</span>
         </dd>
-        <dt><span>Location</span></dt>
-        <dd>
-          <span>{{ weather.location }}</span>
-        </dd>
         <dt><span>Start Time</span></dt>
         <dd>
           <span>{{ weather.startTime | formatMediumDatetime }}</span>
@@ -45,6 +41,12 @@
               <img [src]="'data:' + weather.iconContentType + ';base64,' + weather.icon" style="max-width: 100%" alt="weather image" />
             </a>
             {{ weather.iconContentType }}, {{ byteSize(weather.icon) }}
+          </div>
+        </dd>
+        <dt><span>Location</span></dt>
+        <dd>
+          <div *ngIf="weather.location">
+            <a [routerLink]="['/location', weather.location.id, 'view']">{{ weather.location.id }}</a>
           </div>
         </dd>
       </dl>

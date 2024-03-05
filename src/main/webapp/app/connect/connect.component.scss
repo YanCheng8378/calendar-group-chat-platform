@@ -1,0 +1,81 @@
+// Button container styles
+.connect-container {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+// Button styles
+.round-button {
+  border-radius: 25px;
+  width: 400px;
+  height: 50px;
+  margin: 10px;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 16px;
+  border: 2px solid #000000;
+  outline: none;
+  cursor: pointer;
+  transition: background-color 0.3s; // Add a transition effect to the button
+
+  &:hover {
+    background-color: #f0f0f0; // Change the background color when hovered
+  }
+
+  &:active {
+    transform: scale(0.96); // Scale down the button when clicked
+  }
+}
+
+.import-options {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.file-upload {
+  border: 2px dashed #ccc;
+  width: 1200px;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.import-container-buttons {
+  margin-top: 15px;
+}
+
+.import-button {
+  width: 200px;
+  background-color: #007bff; /* Blue background */
+  color: #ffffff; /* White font color */
+  border: none; /* Remove borders */
+
+  &:hover {
+    background-color: #0056b3; /* Darker blue when hovered */
+  }
+
+  &:active {
+    transform: scale(0.96); /* Scale down when clicked */
+  }
+}
+
+.cancel-button {
+  width: 200px;
+  background-color: #ff0000; /* Red background */
+  color: #ffffff; /* White font color */
+  border: none; /* Remove borders */
+
+  &:hover {
+    background-color: #cc0000; /* Darker red when hovered */
+  }
+
+  &:active {
+    transform: scale(0.96); /* Scale down when clicked */
+  }
+}

@@ -1,6 +1,6 @@
 {
   "applications": "*",
-  "changelogDate": "20240303164446",
+  "changelogDate": "20240304175809",
   "dto": "no",
   "embedded": false,
   "entityTableName": "calendar",

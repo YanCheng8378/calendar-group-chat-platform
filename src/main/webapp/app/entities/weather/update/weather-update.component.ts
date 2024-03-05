@@ -2,7 +2,7 @@ import { Component, OnInit, ElementRef } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
-import { finalize } from 'rxjs/operators';
+import { finalize, map } from 'rxjs/operators';
 
 import { WeatherFormService, WeatherFormGroup } from './weather-form.service';
 import { IWeather } from '../weather.model';
@@ -10,6 +10,8 @@ import { WeatherService } from '../service/weather.service';
 import { AlertError } from 'app/shared/alert/alert-error.model';
 import { EventManager, EventWithContent } from 'app/core/util/event-manager.service';
 import { DataUtils, FileLoadError } from 'app/core/util/data-util.service';
+import { ILocation } from 'app/entities/location/location.model';
+import { LocationService } from 'app/entities/location/service/location.service';
 import { WeatherType } from 'app/entities/enumerations/weather-type.model';
 
 @Component({
@@ -21,6 +23,8 @@ export class WeatherUpdateComponent implements OnInit {
   weather: IWeather | null = null;
   weatherTypeValues = Object.keys(WeatherType);
 
+  locationsSharedCollection: ILocation[] = [];
+
   editForm: WeatherFormGroup = this.weatherFormService.createWeatherFormGroup();
 
   constructor(
@@ -28,9 +32,12 @@ export class WeatherUpdateComponent implements OnInit {
     protected eventManager: EventManager,
     protected weatherService: WeatherService,
     protected weatherFormService: WeatherFormService,
+    protected locationService: LocationService,
     protected elementRef: ElementRef,
     protected activatedRoute: ActivatedRoute
   ) {}
+
+  compareLocation = (o1: ILocation | null, o2: ILocation | null): boolean => this.locationService.compareLocation(o1, o2);
 
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ weather }) => {
@@ -38,6 +45,8 @@ export class WeatherUpdateComponent implements OnInit {
       if (weather) {
         this.updateForm(weather);
       }
+
+      this.loadRelationshipsOptions();
     });
   }
 
@@ -102,5 +111,20 @@ export class WeatherUpdateComponent implements OnInit {
   protected updateForm(weather: IWeather): void {
     this.weather = weather;
     this.weatherFormService.resetForm(this.editForm, weather);
+
+    this.locationsSharedCollection = this.locationService.addLocationToCollectionIfMissing<ILocation>(
+      this.locationsSharedCollection,
+      weather.location
+    );
+  }
+
+  protected loadRelationshipsOptions(): void {
+    this.locationService
+      .query()
+      .pipe(map((res: HttpResponse<ILocation[]>) => res.body ?? []))
+      .pipe(
+        map((locations: ILocation[]) => this.locationService.addLocationToCollectionIfMissing<ILocation>(locations, this.weather?.location))
+      )
+      .subscribe((locations: ILocation[]) => (this.locationsSharedCollection = locations));
   }
 }

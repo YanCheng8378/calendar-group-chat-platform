@@ -1,22 +1,27 @@
 {
   "applications": "*",
-  "changelogDate": "20240303164443",
+  "changelogDate": "20240304175806",
   "dto": "no",
   "embedded": false,
   "entityTableName": "user_group",
   "fields": [
     {
       "fieldName": "name",
-      "fieldType": "String"
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "minlength", "maxlength"],
+      "fieldValidateRulesMaxlength": "80",
+      "fieldValidateRulesMinlength": "1"
     },
     {
       "fieldName": "description",
-      "fieldType": "String"
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
     },
     {
       "fieldName": "activityType",
       "fieldType": "ActivityType",
-      "fieldValues": "Sports,Learning,Meeting"
+      "fieldValues": "Sport,Music,Movie,Travel,Study,Meet"
     }
   ],
   "fluentMethods": true,
@@ -36,6 +41,12 @@
       "ownerSide": true,
       "relationshipName": "admin",
       "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "event",
+      "otherEntityRelationshipName": "group",
+      "relationshipName": "event",
+      "relationshipType": "one-to-many"
     },
     {
       "otherEntityName": "appUser",

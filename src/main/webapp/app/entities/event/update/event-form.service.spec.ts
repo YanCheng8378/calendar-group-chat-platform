@@ -22,12 +22,16 @@ describe('Event Form Service', () => {
             id: expect.any(Object),
             name: expect.any(Object),
             description: expect.any(Object),
-            voting: expect.any(Object),
             startTime: expect.any(Object),
             endTime: expect.any(Object),
+            voting: expect.any(Object),
+            importSource: expect.any(Object),
+            importUrl: expect.any(Object),
             location: expect.any(Object),
+            users: expect.any(Object),
             calendar: expect.any(Object),
             eventTag: expect.any(Object),
+            group: expect.any(Object),
           })
         );
       });
@@ -40,12 +44,16 @@ describe('Event Form Service', () => {
             id: expect.any(Object),
             name: expect.any(Object),
             description: expect.any(Object),
-            voting: expect.any(Object),
             startTime: expect.any(Object),
             endTime: expect.any(Object),
+            voting: expect.any(Object),
+            importSource: expect.any(Object),
+            importUrl: expect.any(Object),
             location: expect.any(Object),
+            users: expect.any(Object),
             calendar: expect.any(Object),
             eventTag: expect.any(Object),
+            group: expect.any(Object),
           })
         );
       });

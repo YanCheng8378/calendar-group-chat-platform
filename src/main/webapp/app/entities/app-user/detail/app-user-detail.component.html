@@ -41,6 +41,14 @@
             <a [routerLink]="['/calendar', appUser.calendar.id, 'view']">{{ appUser.calendar.id }}</a>
           </div>
         </dd>
+        <dt><span>External Calendar Service</span></dt>
+        <dd>
+          <div *ngIf="appUser.externalCalendarService">
+            <a [routerLink]="['/external-calendar-service', appUser.externalCalendarService.id, 'view']">{{
+              appUser.externalCalendarService.id
+            }}</a>
+          </div>
+        </dd>
         <dt><span>Location</span></dt>
         <dd>
           <div *ngIf="appUser.location">

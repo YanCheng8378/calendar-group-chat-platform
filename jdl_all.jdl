@@ -1,0 +1,157 @@
+entity AppUser {
+    name String
+    password String
+    icon ImageBlob
+    transportType TransportType
+}
+
+enum TransportType {
+    Walk, Car, Cycling, PublicTransit
+}
+
+entity UserGroup {
+    name String required minlength(1) maxlength(80)
+    description String maxlength(500)
+    activityType  ActivityType
+}
+
+enum ActivityType {
+    Sport,
+    Music,
+    Movie,
+    Travel,
+    Study,
+    Meet
+}
+
+entity Event {
+    name String
+    description String
+    startTime Instant
+    endTime Instant
+    voting String
+    importSource SourceType
+    importUrl String
+}
+
+entity EventTag {
+    name String
+    colour String
+}
+
+enum SourceType {
+    Google,
+    Outlook,
+    AppleiCloud,
+    ImportFile,
+    Link
+}
+
+entity Calendar{
+    calendarType CalendarType
+}
+
+enum CalendarType {
+    PersonalCalendar, GroupCalendar
+}
+
+entity Weather {
+    startTime Instant
+    endTime Instant
+    rainfall Double
+    precipitationProbability Double
+    weatherType WeatherType
+    icon ImageBlob
+}
+
+enum WeatherType {
+    Sunny,
+    Cloudy,
+    MostlyCloudy,
+    Windy,
+    LightRain,
+    ModerateRain,
+    HeavyRain
+}
+
+entity ExternalCalendarService {
+    serviceType ServiceType
+    clientId String
+    clientSecret String
+    refreshToken String
+    accessToken String
+}
+
+enum ServiceType {
+    Google,
+    Outlook,
+    AppleiCloud
+}
+
+entity Message {
+    messageId Long
+    content String required
+    timestamp Instant
+    status MessageStatus
+}
+
+enum MessageStatus {
+    SENT, DELIVERED, READ
+}
+
+entity Poll {
+    pollId Long
+    title String required
+    description String
+    startTime Instant
+    endTime Instant
+}
+
+entity VoteOption {
+    optionId Long,
+    optionText String required
+}
+
+entity Vote {
+    voteId Long
+    votedAt Instant
+}
+
+entity Location {
+    name String
+    map Integer
+    lat Double
+    lon Double
+}
+
+
+relationship OneToMany {
+    Poll{voteOption} to VoteOption{poll}
+    VoteOption{vote} to Vote{voteOption}
+    Calendar{event} to Event{calendar}
+    Calendar{eventTag} to EventTag{calendar}
+    EventTag{event} to Event{eventTag}
+    UserGroup{event} to Event{group}
+}
+
+relationship OneToOne {
+    AppUser{calendar} to Calendar
+    UserGroup{calendar} to Calendar
+    UserGroup{admin} to AppUser
+    AppUser{externalCalendarService} to ExternalCalendarService
+}
+
+relationship ManyToMany {
+    UserGroup{user} to AppUser{userGroup}
+    AppUser{friend} to AppUser{friendOf}
+    Event{user} to AppUser{event}
+}
+
+relationship ManyToOne {
+    AppUser{location} to Location
+    Weather{location} to Location
+    Event{location} to Location
+    Vote{user} to AppUser
+    Poll{user} to AppUser
+    Message{user} to AppUser
+}

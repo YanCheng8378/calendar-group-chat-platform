@@ -45,8 +45,8 @@ class UserGroupResourceIT {
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
 
-    private static final ActivityType DEFAULT_ACTIVITY_TYPE = ActivityType.Sports;
-    private static final ActivityType UPDATED_ACTIVITY_TYPE = ActivityType.Learning;
+    private static final ActivityType DEFAULT_ACTIVITY_TYPE = ActivityType.Sport;
+    private static final ActivityType UPDATED_ACTIVITY_TYPE = ActivityType.Music;
 
     private static final String ENTITY_API_URL = "/api/user-groups";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -129,6 +129,23 @@ class UserGroupResourceIT {
         // Validate the UserGroup in the database
         List<UserGroup> userGroupList = userGroupRepository.findAll();
         assertThat(userGroupList).hasSize(databaseSizeBeforeCreate);
+    }
+
+    @Test
+    @Transactional
+    void checkNameIsRequired() throws Exception {
+        int databaseSizeBeforeTest = userGroupRepository.findAll().size();
+        // set the field null
+        userGroup.setName(null);
+
+        // Create the UserGroup, which fails.
+
+        restUserGroupMockMvc
+            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(TestUtil.convertObjectToJsonBytes(userGroup)))
+            .andExpect(status().isBadRequest());
+
+        List<UserGroup> userGroupList = userGroupRepository.findAll();
+        assertThat(userGroupList).hasSize(databaseSizeBeforeTest);
     }
 
     @Test
