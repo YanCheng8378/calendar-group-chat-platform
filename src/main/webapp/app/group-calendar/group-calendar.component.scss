@@ -1,0 +1,45 @@
+#container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.controls {
+  display: flex; /* Align buttons side by side */
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+button {
+  margin: 10px;
+  padding: 5px 15px;
+}
+
+#timeTable {
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+#timeTable th,
+#timeTable td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+#timeTable .clickable:not(.marked) {
+  background-color: #fff; /* White background for clickable slots */
+  cursor: pointer;
+}
+
+.non-clickable {
+  background-color: #ffcccc; /* Light red background for non-clickable slots */
+}
+
+#timeTable .marked {
+  background-color: #90ee90; /* Light green background for marked slots */
+}
+
+#timeTable .clickable:not(.marked):hover {
+  background-color: #f0f0f0; /* Lighter grey background on hover for clickable slots */
+}

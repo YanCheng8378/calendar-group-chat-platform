@@ -1,3 +1,11 @@
 <div class="footer">
+  <div class="main">
+    <div class="container">
+      <p (click)="openGDPR()" class="clickable-text">GDPR policy</p>
+      <p class="spacer"></p>
+      <p (click)="openDIPA()" class="clickable-text">DIPA policy</p>
+    </div>
+    <app-popup #popup></app-popup>
+  </div>
   <p>You are accessing an experimental web application developed by participants of the Team Project 2024 module.</p>
 </div>

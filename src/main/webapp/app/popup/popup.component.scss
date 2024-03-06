@@ -1,0 +1,9 @@
+.container {
+  display: grid;
+  place-items: center; /* 水平和垂直居中 */
+  height: 40px; /* 设置容器高度为视口高度，让按钮在视口中垂直居中 */
+}
+
+.large-button {
+  font-size: 20px; /* 调整按钮和文字的大小 */
+}

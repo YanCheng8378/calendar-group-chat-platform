@@ -1,0 +1,15 @@
+.clickable-text {
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 20px; /* 设置字体大小为16像素 */
+  font-weight: bold;
+}
+
+.container {
+  display: flex;
+  justify-content: center; /* 水平居中对齐 */
+}
+
+.spacer {
+  margin: 0 40px; /* 调整间距大小 */
+}

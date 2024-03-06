@@ -26,6 +26,7 @@ import { ErrorComponent } from './layouts/error/error.component';
 import { GroupComponent } from './group/group.component';
 import { ConnectComponent } from './connect/connect.component';
 import { LocationSuggestionComponent } from './location-suggestion/location-suggestion.component';
+import { PopupComponent } from './popup/popup.component';
 
 @NgModule({
   imports: [
@@ -53,6 +54,7 @@ import { LocationSuggestionComponent } from './location-suggestion/location-sugg
     FooterComponent,
     ConnectComponent,
     LocationSuggestionComponent,
+    PopupComponent,
   ],
   bootstrap: [MainComponent],
 })

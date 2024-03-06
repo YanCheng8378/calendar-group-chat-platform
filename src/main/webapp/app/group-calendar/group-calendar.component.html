@@ -1,0 +1,32 @@
+<div id="container">
+  <div class="controls">
+    <button (click)="changeWeek(-1)" [disabled]="currentWeekIndex === 0">Previous Week</button>
+    <button (click)="changeWeek(1)" [disabled]="currentWeekIndex === 2">Next Week</button>
+  </div>
+  <table id="timeTable">
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th *ngFor="let day of days">{{ day }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let hour of [].constructor(24); let h = index">
+        <td>{{ getFormattedTime(h) }}</td>
+        <td
+          *ngFor="let day of [].constructor(7); let d = index"
+          [ngClass]="{
+            clickable: weeks[currentWeekIndex][d][h].clickable,
+            marked: weeks[currentWeekIndex][d][h].marked,
+            'non-clickable': !weeks[currentWeekIndex][d][h].clickable
+          }"
+          (click)="toggleMark(currentWeekIndex, d, h)"
+        >
+          {{ weeks[currentWeekIndex][d][h].marked ? '✓' : '' }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button (click)="clearMarks()">Clear Marks</button>
+</div>
