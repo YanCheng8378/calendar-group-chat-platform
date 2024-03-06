@@ -1,38 +1,37 @@
 # Team 17 Data Protection Policy
 
 ## Introduction 
-This GDPR policy covers the calendar app developed by the UOB team project module Team 17. This policy is designed to ensure compliance with GDPR (general data protection regulation). It applies to all project members and other individuals with access to the data stored within our program
+This GDPR policy covers the calendar app developed by the UOB team project module Team 17. This policy is designed to ensure compliance with GDPR (general data protection regulation). It applies to all project members and other individuals with access to the data stored within our program.
 
 We pledge to comply with GDPR and will provide full transparency and accountability in data processing activities. 
 
 ## Data collection and use
 We only collect and process data you put into the system. This includes:
- • User information such as username and password
+ • User information such as username and password.
  • Your email, as part of the user profile.
- • Event information such as time, location, and the users associated
+ • Event information such as time, location, and the users associated.
 
 Security informaiton such as passwords are hashed before storage.
 
 For some functionalities of this program, locations are required to be stored.
 Locations are stored as a name, map zoom, latitude, and longitude. Here are the scenarios where you can give us a location:
- • User's default location, set by users
- • Event locations, set by users and suggested by the app
+ • User's default location, set by users.
+ • Event locations, set by users and suggested by the app.
 We will never take your device's location.
 The location data mentioned above is sent to OpenStreetMaps. 
 
-This program cannot and will not collect information regarding the special categories of personal data, as defined in GDPR these are 
- • Personal data concerning racial or ethnic origin
- • Personal data revealing political opinions
- • Personal data revealing religious or philosophical beliefs
- • Personal data revealing trade union membership
- • genetic and biometric data
- • data concerning health
- • data concerning sexual orientation
-This program also will not collect any financial information
+This program cannot and will not collect information regarding the special categories of personal data, as defined in GDPR these are .
+ • Personal data concerning racial or ethnic origin.
+ • Personal data revealing political opinions.
+ • Personal data revealing religious or philosophical beliefs.
+ • Personal data revealing trade union membership.
+ • genetic and biometric data.
+ • data concerning health.
+ • data concerning sexual orientation.
+This program also will not collect any financial information.
 
 ## Chat GDPR
 In compliance with GDPR, our application takes the following measures with regards to chat messages:
-
  • Data Minimization: We ensure that only the necessary data for each chat message is collected, such as the message content, timestamp, and identifiers for the sender and chat room. No additional personal information is processed.
  • Purpose Limitation: Chat messages are solely used for the purpose of facilitating communication between users within the application. Messages are not used for any other purposes, such as advertising or profiling.
  • Data Retention: Chat messages are retained only for as long as necessary to provide the messaging service. Messages are automatically deleted from our systems after a period of 30 days, unless required for legal reasons.
@@ -40,7 +39,43 @@ In compliance with GDPR, our application takes the following measures with regar
  • User Rights: Users have the right to access their own chat messages, request corrections, or deletion according to GDPR 'Right to be Forgotten' regulations. Users can exercise these rights through their account settings or by contacting our data protection officer.
  • Data Transfers: All chat messages are stored and processed within the EU. If any data transfer outside the EU is required, it will be performed in compliance with GDPR transfer mechanisms, ensuring an adequate level of data protection.
 
-Please note that while we strive to protect the privacy and integrity of chat messages, users are advised to avoid sharing sensitive personal information within chat sessions.
+ Please note that while we strive to protect the privacy and integrity of chat messages, users are advised to avoid sharing sensitive personal information within chat sessions.
+##
+
+ ## Calendar GDPR(MVP)
+Within this Calendar feature, we are dedicated to safeguarding your privacy and personal data. Adhering to the requirements of the General Data Protection Regulation (GDPR), this statement is designed to inform you about our handling of your personal data.
+
+Data Collection and Use
+When utilizing our calendar feature, we may collect the following types of personal data:
+ • Itinerary Information: This includes, but is not limited to, the locations, dates, and times of meetings and events.
+ • Time Information: The specific start and end times of activities.
+This information is gathered to enhance and provide our services, ensuring that you can efficiently manage and participate in your scheduled activities.
+
+Data Sharing and Disclosure
+Unless required by law, we will not share your itinerary and time information with any third parties. Should data sharing become necessary to offer our services or comply with legal obligations, we will ensure that the data recipients adhere to appropriate privacy protection standards.
+
+User Rights:
+Under GDPR, you are entitled to the following rights:
+ • The Right to Access: You have the right to access personal data we hold about you.
+ • The Right to Rectification: If the data we hold is inaccurate or incomplete, you have the right to request its correction.
+ • The Right to Erasure: In certain circumstances, you have the right to request the deletion of your personal data.
+ • The Right to Restrict Processing: You may have the right to request that we limit the processing of your personal data in certain situations.
+ • The Right to Data Portability: You are entitled to receive a copy of the personal data you have provided to us and have the right to transmit that data to another organization.
+## 
+
+## Data Collection Methods and Purposes
+
+ • At Registration:
+We collect user names, passwords, and email addresses at the time of user registration. These pieces of information are used to register a user within our system, enabling them to access and utilize our services fully.
+
+ • During Chat Sessions:
+We collect chat messages when users engage in chat conversations. This data is collected to record users' chat histories, allowing users to review these messages over a certain period. The collection of chat messages aids in enhancing the user experience by providing a reference of their interactions.
+
+ • When Managing Personal Calendars:
+In the process of importing or editing personal calendars, we collect information related to users' events, including but not limited to the times and locations of meetings. This information is utilized to offer a distinctive feature: the ability to merge individual calendars within a group to display available times without revealing the private events of all users. This functionality aims to facilitate group coordination by highlighting mutual availability without compromising the privacy of individual schedules.
+
+These data collection practices are essential for delivering our services and features effectively, ensuring that users can manage their schedules, communicate with others, and enjoy enhanced functionality tailored to group dynamics and personal privacy preferences.
+##
 
 ## Data storage
 The data we recieve from you will be stored at a destonation within the UK.
@@ -62,6 +97,3 @@ The program's website uses cookies, small files that are downloaded onto your co
 
 ## Data breach notification
 In the case of a data breach, we will notify affected users. Given the short life-span of the data in storage, we believe this is the only necessary step.
-
-
-
