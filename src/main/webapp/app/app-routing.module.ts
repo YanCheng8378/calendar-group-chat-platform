@@ -7,6 +7,7 @@ import { DEBUG_INFO_ENABLED } from 'app/app.constants';
 import { Authority } from 'app/config/authority.constants';
 import { ConnectComponent } from './connect/connect.component';
 import { UserRouteAccessService } from 'app/core/auth/user-route-access.service';
+import { LocationSuggestionComponent } from './location-suggestion/location-suggestion.component';
 
 @NgModule({
   imports: [
@@ -39,6 +40,10 @@ import { UserRouteAccessService } from 'app/core/auth/user-route-access.service'
         {
           path: 'connect',
           component: ConnectComponent,
+        },
+        {
+          path: 'locationsuggestion',
+          component: LocationSuggestionComponent,
         },
         navbarRoute,
         ...errorRoute,

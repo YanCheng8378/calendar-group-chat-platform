@@ -25,6 +25,7 @@ import { PageRibbonComponent } from './layouts/profiles/page-ribbon.component';
 import { ErrorComponent } from './layouts/error/error.component';
 import { GroupComponent } from './group/group.component';
 import { ConnectComponent } from './connect/connect.component';
+import { LocationSuggestionComponent } from './location-suggestion/location-suggestion.component';
 
 @NgModule({
   imports: [
@@ -44,7 +45,15 @@ import { ConnectComponent } from './connect/connect.component';
     { provide: NgbDateAdapter, useClass: NgbDateDayjsAdapter },
     httpInterceptorProviders,
   ],
-  declarations: [MainComponent, NavbarComponent, ErrorComponent, PageRibbonComponent, FooterComponent, ConnectComponent],
+  declarations: [
+    MainComponent,
+    NavbarComponent,
+    ErrorComponent,
+    PageRibbonComponent,
+    FooterComponent,
+    ConnectComponent,
+    LocationSuggestionComponent,
+  ],
   bootstrap: [MainComponent],
 })
 export class AppModule {

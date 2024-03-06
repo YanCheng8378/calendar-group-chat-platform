@@ -1,0 +1,23 @@
+.verticalContainer {
+  display: flex;
+}
+
+.verticalContainer > div {
+  padding: 10px;
+  border: 0px; //no border pls
+}
+
+.verticalContainer > div:nth-child(1) {
+  flex: 1;
+}
+.verticalContainer > div:nth-child(2) {
+  flex: 2;
+}
+.verticalContainer > div:nth-child(3) {
+  flex: 1;
+}
+
+#map {
+  height: 600px;
+  width: 600px;
+}
