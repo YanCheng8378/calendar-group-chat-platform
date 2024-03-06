@@ -42,7 +42,7 @@ In compliance with GDPR, our application takes the following measures with regar
  Please note that while we strive to protect the privacy and integrity of chat messages, users are advised to avoid sharing sensitive personal information within chat sessions.
 ##
 
- ## Calendar GDPR(MVP)
+## Calendar GDPR(MVP)
 Within this Calendar feature, we are dedicated to safeguarding your privacy and personal data. Adhering to the requirements of the General Data Protection Regulation (GDPR), this statement is designed to inform you about our handling of your personal data.
 
 Data Collection and Use
